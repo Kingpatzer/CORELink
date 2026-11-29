@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Render the download page from a gh-pages checkout: index.html, channels.json and style.css.
+# Render the download page from a gh-pages checkout: index.html, channels.json and style.css, plus the guide
+# pages (every other site/*.html), which are copied as they are.
 #
 #   scripts/render-site.sh <gh-pages dir> <pages url>
 #
@@ -49,4 +50,5 @@ export STABLE_VERSION RC_VERSION STABLE_DATE RC_DATE RC_CLASS STABLE_NOTES RC_NO
 # {{NAME}} -> the environment variable of that name, inserted literally (no pattern or & semantics).
 perl -pe 's/\{\{([A-Z_]+)\}\}/exists $ENV{$1} ? $ENV{$1} : "{{$1}}"/ge' site/index.template.html > "$WT/index.html"
 cp site/style.css "$WT/style.css"
+for page in site/*.html; do [ "$page" = site/index.template.html ] || cp "$page" "$WT/"; done
 printf '{"stable":"%s","rc":"%s","updated":"%s"}\n' "$STABLE_VERSION" "$RC_VERSION" "$(date -u +%FT%TZ)" > "$WT/channels.json"

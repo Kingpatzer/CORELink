@@ -44,4 +44,22 @@ card 0.10.0 0.9.1-rc1 hidden     # compared as versions, not as text
 rm "$T/latest/VERSION"; bash scripts/render-site.sh "$T" https://example.test/CORELink
 if grep -qF 'class="card rc show"' "$T/index.html"; then echo "PASS site: no stable yet: candidate card shown"
 else echo "FAIL site: no stable yet: candidate card shown"; fail=1; fi
+# The guide pages: copied, linked from every page, and between them they name every command in docs/COMMANDS.md
+# (a command added there and not here would fail this). /cl who is gone since 0.2.1 and only says so.
+pages="guide.html guild-masters.html troubleshooting.html"
+for page in $pages; do
+  if [ -f "$T/$page" ]; then echo "PASS site: $page copied"; else echo "FAIL site: $page copied"; fail=1; fi
+  for link in $pages; do
+    grep -qF "href=\"$link\"" "$T/$page" "$T/index.html" 2>/dev/null \
+      || { echo "FAIL site: $page or the download page lacks a link to $link"; fail=1; }
+  done
+done
+[ -f "$T/index.template.html" ] && { echo "FAIL site: the template itself was copied"; fail=1; }
+missing=0
+for cmd in $(grep -oE '^\| `/cl [a-z]+' docs/COMMANDS.md | sed 's/^| `//' | sort -u | tr ' ' '_'); do
+  cmd=${cmd/_/ }
+  [ "$cmd" = "/cl who" ] && continue
+  if (cd "$T" && cat $pages 2>/dev/null) | grep -qF "<code>$cmd"; then :; else echo "FAIL site: no guide page mentions $cmd"; missing=1; fi
+done
+if [ $missing = 0 ]; then echo "PASS site: the guide pages name every command in docs/COMMANDS.md"; else fail=1; fi
 exit $fail

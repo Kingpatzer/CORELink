@@ -42,3 +42,13 @@ footer { margin-top: 28px; color: var(--muted); font-size: 0.9rem; word-break: b
 .notes h3 { font-size: 0.95rem; margin: 10px 0 4px; }
 .notes ul { margin: 0; padding-left: 18px; }
 .notes li { margin: 2px 0; }
+/* The guide pages: a link bar on every page, tables of commands, example lines. */
+nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 24px; font-size: 0.95rem; }
+nav a[aria-current="page"] { color: var(--fg); font-weight: 600; text-decoration: none; }
+.page h2 { margin: 28px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+.page table { width: 100%; border-collapse: collapse; margin: 8px 0 12px; font-size: 0.95rem; }
+.page th, .page td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.page th { color: var(--muted); font-weight: 600; }
+.page td:first-child { white-space: nowrap; }
+@media (max-width: 560px) { .page td:first-child { white-space: normal; } }
+pre { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; font-size: 0.9rem; }
