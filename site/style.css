@@ -27,7 +27,8 @@ a:hover { text-decoration-color: var(--link); }
   -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
 .topbar-in { display: flex; align-items: center; gap: 24px; min-height: 62px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
 .brand, .brand:visited { display: flex; align-items: center; gap: 10px; font-weight: 750; font-size: 1.1rem; color: var(--fg); text-decoration: none; letter-spacing: -0.01em; }
-.mark { width: 22px; height: 22px; border-radius: 7px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 0 0 3px var(--glow); }
+.mark { width: 16px; height: 16px; margin: 0 2px; transform: rotate(45deg); border-radius: 3px;
+  background: linear-gradient(135deg, #6366f1, #d946a0 55%, #f5a623); }
 .topbar nav { display: flex; gap: 4px; flex-wrap: wrap; }
 .topbar nav a, .topbar nav a:visited { color: var(--muted); text-decoration: none; padding: 6px 12px; border-radius: 999px; font-size: 0.95rem; }
 .topbar nav a:hover { color: var(--fg); background: var(--bg-2); }
@@ -36,10 +37,9 @@ a:hover { text-decoration-color: var(--link); }
 
 /* Buttons */
 .button, .button:visited { display: inline-flex; align-items: center; justify-content: center; padding: 8px 16px; border-radius: 10px;
-  background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, var(--accent-2)));
-  color: var(--accent-fg); text-decoration: none; font-weight: 650; font-size: 0.95rem; border: 1px solid transparent;
-  box-shadow: 0 4px 14px var(--glow); transition: transform .12s ease, filter .12s ease; }
-.button:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  background: var(--accent); color: var(--accent-fg); text-decoration: none; font-weight: 650; font-size: 0.95rem;
+  border: 1px solid transparent; transition: filter .12s ease; }
+.button:hover { filter: brightness(1.08); }
 .button.ghost, .button.ghost:visited { background: var(--card); color: var(--fg); border-color: var(--line); box-shadow: none; }
 .button.big { padding: 13px 22px; font-size: 1.02rem; border-radius: 12px; }
 
@@ -48,8 +48,16 @@ a:hover { text-decoration-color: var(--link); }
   background: radial-gradient(800px 360px at 15% -10%, var(--glow), transparent 70%),
               radial-gradient(700px 320px at 95% 10%, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent 70%); }
 .hero.small { padding: 48px 0 36px; }
+/* The accent: a field of small triangles (hero-pattern.svg, indigo to magenta to amber) gathered in the top right
+   and fading out before it reaches the text. */
+.hero::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: min(760px, 72%); pointer-events: none;
+  background: url("hero-pattern.svg") right top / cover no-repeat; opacity: 0.75;
+  -webkit-mask-image: linear-gradient(to left, #000 35%, transparent 95%); mask-image: linear-gradient(to left, #000 35%, transparent 95%); }
+.hero.small::after { opacity: 0.6; }
+.hero .wrap { position: relative; z-index: 1; }
+@media (prefers-color-scheme: light) { .hero::after { opacity: 0.6; } .hero.small::after { opacity: 0.45; } }
 .hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.08; margin: 0 0 18px; letter-spacing: -0.025em;
-  background: linear-gradient(120deg, var(--fg) 30%, var(--accent) 75%, var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  color: var(--fg); }
 .hero.small h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: 10px; }
 .eyebrow { display: inline-block; margin: 0 0 16px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line);
   background: var(--card); color: var(--muted); font-size: 0.85rem; }
@@ -68,7 +76,7 @@ a:hover { text-decoration-color: var(--link); }
 .step, .tile, .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; box-shadow: var(--shadow); }
 .step p, .tile p { margin: 0; color: var(--muted); }
 .num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; margin-bottom: 12px; font-weight: 700;
-  color: var(--accent-fg); background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+  color: var(--accent); background: var(--bg-2); border: 1px solid var(--line); }
 .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .callout { margin-top: 48px; padding: 20px 22px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
   background: linear-gradient(135deg, var(--glow), transparent); }

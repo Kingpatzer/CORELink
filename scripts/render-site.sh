@@ -52,5 +52,5 @@ export STABLE_VERSION RC_VERSION STABLE_DATE RC_DATE RC_CLASS STABLE_NOTES RC_NO
 for page in site/*.html; do
   perl -pe 's/\{\{([A-Z_]+)\}\}/exists $ENV{$1} ? $ENV{$1} : "{{$1}}"/ge' "$page" > "$WT/$(basename "$page")"
 done
-cp site/style.css "$WT/style.css"
+cp site/style.css site/*.svg "$WT/"
 printf '{"stable":"%s","rc":"%s","updated":"%s"}\n' "$STABLE_VERSION" "$RC_VERSION" "$(date -u +%FT%TZ)" > "$WT/channels.json"
