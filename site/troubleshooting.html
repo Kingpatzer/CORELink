@@ -8,10 +8,18 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="page">
-  <nav><a href="./">Download</a> <a href="guide.html">Using CORELink</a> <a href="guild-masters.html">For guild masters</a> <a href="troubleshooting.html" aria-current="page">Troubleshooting</a></nav>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>CORELink</a>
+  <nav><a href="./">Guide</a><a href="guild-masters.html">Guild masters</a><a href="troubleshooting.html" aria-current="page">Troubleshooting</a></nav>
+  <div class="cta"><a class="button ghost" href="{{CURSEFORGE_URL}}">CurseForge</a><a class="button" href="download.html">Download</a></div>
+</div></header>
+
+<section class="hero small"><div class="wrap">
   <h1>Troubleshooting</h1>
   <p class="lede">Start with <code>/cl reload</code>, and make sure you run the latest version: <code>/cl report</code> starts with it.</p>
+</div></section>
+
+<main class="wrap content">
   <p>When you ask for help, type <code>/cl report</code>, press Ctrl+C in the box that opens, and paste it. The report doesn't include the channel password. Say which guild sent the message and which guild couldn't see it.</p>
 
   <h2><code>/cl</code> says NOT CONFIGURED</h2>
@@ -58,7 +66,7 @@
   <p>Update. Another guild sends messages in a newer format, and you won't see them until you do.</p>
 
   <h2>Reading the report</h2>
-  <table>
+  <div class="table"><table>
     <tr><th>Part</th><th>What it tells you</th></tr>
     <tr><td><code>version</code></td><td>The first words: your CORELink version. <code>(newer seen: X)</code> means a guildmate runs X.</td></tr>
     <tr><td><code>channel</code></td><td>A number after <code>id</code> means you joined. <code>not joined</code> means you didn't.</td></tr>
@@ -69,7 +77,11 @@
     <tr><td><code>relay</code></td><td>Lines you typed, lines you carried for guildmates, and linked lines shown to you.</td></tr>
     <tr><td><code>whisper</code></td><td>Who your guild's courier is, how many peers are known, and lines carried.</td></tr>
     <tr><td><code>log</code></td><td>The last 20 events. <code>/cl debug on</code> also shows new ones in chat.</td></tr>
-  </table>
+  </table></div>
 </main>
+
+<footer class="footer"><div class="wrap">
+  <p>CORELink is a fan-made addon for World of Warcraft: Forever. <a href="download.html">Download</a> &middot; <a href="{{CURSEFORGE_URL}}">CurseForge</a> &middot; <a href="CHANGELOG.md">Changelog</a></p>
+</div></footer>
 </body>
 </html>

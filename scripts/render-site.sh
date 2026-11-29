@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Render the download page from a gh-pages checkout: index.html, channels.json and style.css, plus the guide
-# pages (every other site/*.html), which are copied as they are.
+# Render the site into a gh-pages checkout: every site/*.html (index.html is the guide, download.html the
+# downloads), style.css and channels.json.
 #
 #   scripts/render-site.sh <gh-pages dir> <pages url>
 #
 # Reads <dir>/latest/{VERSION,DATE,NOTES.md} and <dir>/rc/{VERSION,DATE,NOTES.md}. NOTES.md is the markdown
 # changelog section the release wrote; it is converted to minimal escaped HTML and inserted into
-# site/index.template.html by plain-text substitution, so & < > and newlines in commit messages are safe (#27).
+# the pages by plain-text substitution, so & < > and newlines in commit messages are safe (#27).
 # Called by scripts/release.sh; tests/site-render.sh runs it on a fixture.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -45,10 +45,12 @@ if rc_ahead; then RC_CLASS="show"; fi
 STABLE_NOTES=""; if [ -f "$WT/latest/NOTES.md" ]; then STABLE_NOTES=$(notes_html < "$WT/latest/NOTES.md"); fi
 RC_NOTES="";     if [ -f "$WT/rc/NOTES.md" ];     then RC_NOTES=$(notes_html < "$WT/rc/NOTES.md"); fi
 UPDATED=$(date -u +'%Y-%m-%d %H:%M UTC')
-export STABLE_VERSION RC_VERSION STABLE_DATE RC_DATE RC_CLASS STABLE_NOTES RC_NOTES UPDATED PAGES_URL
+CURSEFORGE_URL="https://www.curseforge.com/wow/addons/corelink"
+export STABLE_VERSION RC_VERSION STABLE_DATE RC_DATE RC_CLASS STABLE_NOTES RC_NOTES UPDATED PAGES_URL CURSEFORGE_URL
 
 # {{NAME}} -> the environment variable of that name, inserted literally (no pattern or & semantics).
-perl -pe 's/\{\{([A-Z_]+)\}\}/exists $ENV{$1} ? $ENV{$1} : "{{$1}}"/ge' site/index.template.html > "$WT/index.html"
+for page in site/*.html; do
+  perl -pe 's/\{\{([A-Z_]+)\}\}/exists $ENV{$1} ? $ENV{$1} : "{{$1}}"/ge' "$page" > "$WT/$(basename "$page")"
+done
 cp site/style.css "$WT/style.css"
-for page in site/*.html; do [ "$page" = site/index.template.html ] || cp "$page" "$WT/"; done
 printf '{"stable":"%s","rc":"%s","updated":"%s"}\n' "$STABLE_VERSION" "$RC_VERSION" "$(date -u +%FT%TZ)" > "$WT/channels.json"

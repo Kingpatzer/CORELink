@@ -12,8 +12,8 @@ echo 1.3.0 > "$T/rc/VERSION"; echo 2026-02-02 > "$T/rc/DATE"
 printf '%s\n' '## 1.3.0-rc1 (2026-02-02)' '' '### Features' '' '* line one' '* line "two" with $dollar and \backslash' > "$T/rc/NOTES.md"
 bash scripts/render-site.sh "$T" https://example.test/CORELink
 fail=0
-has()  { if grep -qF -- "$2" "$T/index.html"; then echo "PASS site: $1"; else echo "FAIL site: $1"; fail=1; fi; }
-lacks() { if grep -qF -- "$2" "$T/index.html"; then echo "FAIL site: $1"; fail=1; else echo "PASS site: $1"; fi; }
+has()  { if grep -qF -- "$2" "$T/download.html"; then echo "PASS site: $1"; else echo "FAIL site: $1"; fail=1; fi; }
+lacks() { if grep -qF -- "$2" "$T/download.html"; then echo "FAIL site: $1"; fail=1; else echo "PASS site: $1"; fi; }
 has   "entities in a commit subject survive"        "/cl setup &lt;channel&gt; &amp; password"
 has   "commit link is rendered"                      '<a href="https://x/commit/abc">abc1234</a>'
 has   "scope is bold"                                "<strong>setup:</strong>"
@@ -30,8 +30,8 @@ if grep -q '"stable":"1.2.3","rc":"1.3.0"' "$T/channels.json"; then echo "PASS s
 card() {  # card <stable> <rc> <shown|hidden>
   echo "$1" > "$T/latest/VERSION"; echo "$2" > "$T/rc/VERSION"
   bash scripts/render-site.sh "$T" https://example.test/CORELink
-  local got=hidden; if grep -qF 'class="card rc show"' "$T/index.html"; then got=shown; fi
-  if [ "$got" = "$3" ] && grep -qF "Version $2<" "$T/index.html"; then echo "PASS site: stable $1, rc $2: card $3"
+  local got=hidden; if grep -qF 'class="card rc show"' "$T/download.html"; then got=shown; fi
+  if [ "$got" = "$3" ] && grep -qF "Version $2<" "$T/download.html"; then echo "PASS site: stable $1, rc $2: card $3"
   else echo "FAIL site: stable $1, rc $2: card $got, expected $3"; fail=1; fi
 }
 card 0.2.0 0.3.0-rc1 shown
@@ -42,24 +42,28 @@ card 0.2.0 0.3.0     shown
 card 0.3.1 0.3.0-rc2 hidden      # a hotfix without a candidate went out after 0.3.0
 card 0.10.0 0.9.1-rc1 hidden     # compared as versions, not as text
 rm "$T/latest/VERSION"; bash scripts/render-site.sh "$T" https://example.test/CORELink
-if grep -qF 'class="card rc show"' "$T/index.html"; then echo "PASS site: no stable yet: candidate card shown"
+if grep -qF 'class="card rc show"' "$T/download.html"; then echo "PASS site: no stable yet: candidate card shown"
 else echo "FAIL site: no stable yet: candidate card shown"; fail=1; fi
-# The guide pages: copied, linked from every page, and between them they name every command in docs/COMMANDS.md
-# (a command added there and not here would fail this). /cl who is gone since 0.2.1 and only says so.
-pages="guide.html guild-masters.html troubleshooting.html"
+# The guide pages: rendered, each links to the others, and between them they name every command in
+# docs/COMMANDS.md (a command added there and not here fails this). /cl who is gone since 0.2.1 and only says so.
+echo 1.2.3 > "$T/latest/VERSION"; bash scripts/render-site.sh "$T" https://example.test/CORELink
+pages="index.html download.html guild-masters.html troubleshooting.html"
 for page in $pages; do
-  if [ -f "$T/$page" ]; then echo "PASS site: $page copied"; else echo "FAIL site: $page copied"; fail=1; fi
-  for link in $pages; do
-    grep -qF "href=\"$link\"" "$T/$page" "$T/index.html" 2>/dev/null \
-      || { echo "FAIL site: $page or the download page lacks a link to $link"; fail=1; }
+  if [ -f "$T/$page" ]; then echo "PASS site: $page rendered"; else echo "FAIL site: $page rendered"; fail=1; continue; fi
+  for link in ./ download.html guild-masters.html troubleshooting.html; do
+    grep -qF "href=\"$link\"" "$T/$page" || { echo "FAIL site: $page lacks a link to $link"; fail=1; }
   done
+  grep -qF "{{" "$T/$page" && { echo "FAIL site: $page has a placeholder left"; fail=1; }
+  grep -qF 'href="https://www.curseforge.com/' "$T/$page" || { echo "FAIL site: $page lacks the CurseForge link"; fail=1; }
 done
-[ -f "$T/index.template.html" ] && { echo "FAIL site: the template itself was copied"; fail=1; }
+grep -qF "version 1.2.3" "$T/index.html" && echo "PASS site: the guide names the stable version" \
+  || { echo "FAIL site: the guide names the stable version"; fail=1; }
 missing=0
 for cmd in $(grep -oE '^\| `/cl [a-z]+' docs/COMMANDS.md | sed 's/^| `//' | sort -u | tr ' ' '_'); do
   cmd=${cmd/_/ }
   [ "$cmd" = "/cl who" ] && continue
-  if (cd "$T" && cat $pages 2>/dev/null) | grep -qF "<code>$cmd"; then :; else echo "FAIL site: no guide page mentions $cmd"; missing=1; fi
+  if (cd "$T" && cat index.html guild-masters.html troubleshooting.html 2>/dev/null) | grep -qF "<code>$cmd"; then :
+  else echo "FAIL site: no guide page mentions $cmd"; missing=1; fi
 done
 if [ $missing = 0 ]; then echo "PASS site: the guide pages name every command in docs/COMMANDS.md"; else fail=1; fi
 exit $fail

@@ -8,10 +8,18 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main class="page">
-  <nav><a href="./">Download</a> <a href="guide.html">Using CORELink</a> <a href="guild-masters.html" aria-current="page">For guild masters</a> <a href="troubleshooting.html">Troubleshooting</a></nav>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="brand" href="./"><span class="mark" aria-hidden="true"></span>CORELink</a>
+  <nav><a href="./">Guide</a><a href="guild-masters.html" aria-current="page">Guild masters</a><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <div class="cta"><a class="button ghost" href="{{CURSEFORGE_URL}}">CurseForge</a><a class="button" href="download.html">Download</a></div>
+</div></header>
+
+<section class="hero small"><div class="wrap">
   <h1>For guild masters</h1>
   <p class="lede">Linking a guild takes one line in Guild Information. Every member's addon reads it at login.</p>
+</div></section>
+
+<main class="wrap content">
 
   <h2>Link your guild</h2>
   <p>Agree on a channel name and password with the other guild masters first. Every linked guild uses the same two. Both must be single words, and the channel name should be hard to guess. Each guild picks its own tag of up to eight characters. The tag is shown in brackets before the player's name.</p>
@@ -29,7 +37,7 @@ CORELink: corelink7100 hearth DEUX 1</pre>
   <h2>The Guild Information line</h2>
   <pre>CORELink: &lt;channel&gt; &lt;password|-&gt; [tag|-] [officer rank] [club=&lt;community&gt;] [echo=on]</pre>
   <p>Square brackets mark optional parts. Leave the brackets out of the line you save.</p>
-  <table>
+  <div class="table"><table>
     <tr><th>Part</th><th>What it means</th></tr>
     <tr><td><code>channel</code></td><td>The shared channel. The same in every linked guild.</td></tr>
     <tr><td><code>password</code></td><td>The channel password, the same in every guild. Use <code>-</code> for none.</td></tr>
@@ -37,12 +45,12 @@ CORELink: corelink7100 hearth DEUX 1</pre>
     <tr><td><code>officer rank</code></td><td>Ranks 0 up to this number are shown as officers. Rank 0 is the guild master. The default is 1.</td></tr>
     <tr><td><code>club=</code></td><td>Also mirror chat into a WoW Community. See below.</td></tr>
     <tr><td><code>echo=on</code></td><td>One addon user in your guild re-posts linked messages into real guild chat, so members without CORELink can read them. Try it in a test guild first.</td></tr>
-  </table>
+  </table></div>
   <p>An old <code>guilds=</code> list at the end of the line is still accepted and does nothing since 0.2.1. You can delete it.</p>
 
   <h2>Admin commands</h2>
   <p>These change the settings on your own client. To share a change with your guild, run <code>/cl publish</code> and save the line it shows in Guild Information.</p>
-  <table>
+  <div class="table"><table>
     <tr><th>Command</th><th>What it does</th></tr>
     <tr><td><code>/cl setup &lt;channel&gt; &lt;password&gt; [tag]</code></td><td>Sets up CORELink and shows the line for Guild Information. Use <code>-</code> for no password.</td></tr>
     <tr><td><code>/cl publish</code></td><td>Shows the current line again.</td></tr>
@@ -51,19 +59,19 @@ CORELink: corelink7100 hearth DEUX 1</pre>
     <tr><td><code>/cl tag &lt;tag&gt;</code></td><td>Changes the guild tag.</td></tr>
     <tr><td><code>/cl officerrank &lt;n&gt;</code></td><td>Shows ranks 0 to <code>n</code> as officers.</td></tr>
     <tr><td><code>/cl clear</code></td><td>Forgets the connection settings on this client.</td></tr>
-  </table>
+  </table></div>
   <p>The line contains the channel password. Don't paste it in public chat or screenshots.</p>
 
   <h2>How messages get across</h2>
   <p>Each member's addon posts their own guild chat into the shared channel. For members without CORELink, one addon user in the guild, the <strong>courier</strong>, carries their lines to addon users in the other guilds, the <strong>peers</strong>. CORELink picks the courier by itself.</p>
-  <table>
+  <div class="table"><table>
     <tr><th>Command</th><th>What it does</th></tr>
     <tr><td><code>/cl members</code></td><td>Lists everyone in the link channel right now, grouped by guild, and puts the list in the copy box. Run it again a few seconds later: anyone still under "guild not known" has no addon or didn't answer.</td></tr>
     <tr><td><code>/cl peers</code></td><td>Lists addon users in the other guilds and when they were last heard from.</td></tr>
     <tr><td><code>/cl hello &lt;First Surname&gt;</code></td><td>Contacts an addon user in another guild by character name. They show in <code>/cl peers</code> once they answer.</td></tr>
     <tr><td><code>/cl whisper on/off</code></td><td>Lets this client be the courier and pass on lines it receives from other couriers. On by default.</td></tr>
     <tr><td><code>/cl echo on/off</code></td><td>Lets this client re-post linked messages into guild chat. On by default, and only used when the line has <code>echo=on</code>.</td></tr>
-  </table>
+  </table></div>
 
   <h2>Mirror chat into a WoW Community</h2>
   <ol>
@@ -72,21 +80,25 @@ CORELink: corelink7100 hearth DEUX 1</pre>
     <li>In the Community settings, add one channel per linked guild. Name each one after the guild's tag and put <code>CORELink</code> in its description.</li>
   </ol>
   <p>Members can read the Community's messages in guild chat without adding its channel to a chat tab.</p>
-  <table>
+  <div class="table"><table>
     <tr><th>Command</th><th>What it does</th></tr>
     <tr><td><code>/cl mirror on/off</code></td><td>Turns reading and posting to the Community on or off.</td></tr>
     <tr><td><code>/cl mirror read on/off</code></td><td>Shows or hides the Community's messages in guild chat.</td></tr>
     <tr><td><code>/cl mirror post on/off</code></td><td>Starts or stops posting your guild messages to the Community.</td></tr>
     <tr><td><code>/cl mirror hide on/off</code></td><td>Hides or shows the original Community messages in chat tabs where you added that channel.</td></tr>
-  </table>
+  </table></div>
 
   <h2>When something breaks</h2>
-  <table>
+  <div class="table"><table>
     <tr><th>Command</th><th>What it does</th></tr>
     <tr><td><code>/cl report</code></td><td>Version, connection status and recent events in a copy box. Ask members for this first.</td></tr>
     <tr><td><code>/cl debug on/off</code></td><td>Shows the addon's debug messages in chat as they happen.</td></tr>
-  </table>
+  </table></div>
   <p>See <a href="troubleshooting.html">Troubleshooting</a> for common problems and what each part of the report means.</p>
 </main>
+
+<footer class="footer"><div class="wrap">
+  <p>CORELink is a fan-made addon for World of Warcraft: Forever. <a href="download.html">Download</a> &middot; <a href="{{CURSEFORGE_URL}}">CurseForge</a> &middot; <a href="CHANGELOG.md">Changelog</a></p>
+</div></footer>
 </body>
 </html>
