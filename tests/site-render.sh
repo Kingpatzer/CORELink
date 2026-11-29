@@ -70,7 +70,7 @@ missing=0
 guide=$(cd "$T" && cat index.html guild-masters.html troubleshooting.html 2>/dev/null)
 while IFS= read -r cmd; do
   [ "$cmd" = "/cl who" ] && continue
-  if printf '%s' "$guide" | grep -qE "<code>$cmd([ <&]|$)"; then :
+  if grep -qE "<code>$cmd([ <&]|$)" <<< "$guide"; then :   # no pipe: grep -q stops early, pipefail would fail it
   else echo "FAIL site: no guide page mentions $cmd"; missing=1; fi
 done < <(grep -oE '^\| `/cl( [a-z]+)*[ `]' docs/COMMANDS.md | sed -e 's/^| `//' -e 's/[ `]$//' | sort -u)
 if [ $missing = 0 ]; then echo "PASS site: the guide pages name every command in docs/COMMANDS.md"; else fail=1; fi
