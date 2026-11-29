@@ -3,147 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CORELink downloads</title>
-<meta name="description" content="Download the CORELink addon for World of Warcraft: Forever. Stable release and release-candidate channels.">
+<title>CORELink: shared guild chat for World of Warcraft: Forever</title>
+<meta name="description" content="CORELink links guild chat between guilds in World of Warcraft: Forever. How to install it, check it works, and every everyday command.">
+<link rel="icon" type="image/png" href="favicon.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="brand" href="./"><img class="mark" src="favicon.png" alt="" width="28" height="28">CORELink</a>
+  <nav><a href="./" aria-current="page">Guide</a><a href="guild-masters.html">Guild masters</a><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <div class="cta"><a class="button ghost" href="https://www.curseforge.com/wow/addons/core-link">CurseForge</a><a class="button" href="download.html">Download</a></div>
+</div></header>
+
+<section class="hero"><div class="wrap hero-grid">
+  <div class="hero-text">
+  <p class="eyebrow">For World of Warcraft: Forever &middot; version 0.3.0</p>
+  <h1>Welcome to CORELink!</h1>
+  <p class="lede">Pull up a chair by the hearth. CORELink joins the guild chat of linked guilds into one conversation, so a question asked in one guild finds an answer in another and nobody has to adventure alone.</p>
+  <p class="lede">New players, returning veterans, raiders, crafters, explorers and everyone who just enjoys a good chat: you are all welcome here. We're glad you came.</p>
+  <div class="hero-actions">
+    <a class="button big" href="download.html">Download CORELink</a>
+    <a class="button big ghost" href="https://www.curseforge.com/wow/addons/core-link">Get it on CurseForge</a>
+  </div>
+  </div>
+  <div class="hero-art"><img src="logo.jpg" alt="The CORELink logo: a howling wolf beside a chain link" width="640" height="640"></div>
+</div></section>
+
 <main>
-  <header>
-    <h1>CORELink</h1>
-    <p class="lede">Bridges guild chat between co-guilds in World of Warcraft: Forever. One addon folder, no setup for members.</p>
-  </header>
+  <section class="band band-deep" id="start"><div class="wrap">
+    <p class="kicker">Getting started</p>
+    <div class="band-head"><h2>Three steps, and you're in</h2></div>
+    <p class="band-intro">No setup for members: your guild master has already done it.</p>
+    <div class="chain">
+      <div class="step"><span class="num">1</span><h3>Install</h3><p>Use the CurseForge app, or <a href="download.html">download the zip</a> and put the <code>CORELink</code> folder in <code>_forever_/Interface/AddOns</code>.</p></div>
+      <div class="joint"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-link"/></svg></div>
+      <div class="step"><span class="num">2</span><h3>Log in</h3><p>CORELink reads its settings from your Guild Information and connects by itself.</p></div>
+      <div class="joint"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-link"/></svg></div>
+      <div class="step"><span class="num">3</span><h3>Check</h3><p>Type <code>/cl</code>. You should see <code>ON</code> and <code>joined</code> next to the channel name.</p></div>
+    </div>
+  </div></section>
 
-  <section class="cards">
-    <article class="card stable">
-      <h2>Stable</h2>
-      <p class="version">Version 0.3.0</p>
-      <a class="button" href="latest/CORELink.zip" download>Download CORELink.zip</a>
-      <p class="meta">What everyone in the guild should run. Published 2026-11-25.</p>
-      <details class="notes" open>
-        <summary>What's new in 0.3.0</summary>
-        <h3><a href="https://github.com/coreguild/CORELink/compare/v0.2.2...v0.3.0">0.3.0</a> (2026-11-25)</h3>
-<h3>Features</h3>
-<ul>
-<li><strong>roster:</strong> say once per session when a guildmate runs a newer release (<a href="https://github.com/coreguild/CORELink/commit/126ad2b2225609c0a0a2d64b3f821d23478d9197">126ad2b</a>)</li>
-<li><strong>relay:</strong> say once per session when a linked guild sends a newer protocol than this version reads (<a href="https://github.com/coreguild/CORELink/commit/514005005d19cf1346b4e19bcaeb055f8c845c6f">5140050</a>)</li>
-<li><strong>members:</strong> /cl members lists who is in the link channel, grouped by guild, also in the copy box (<a href="https://github.com/coreguild/CORELink/commit/fa340391f5907ca5796193fead6490c848f1a249">fa34039</a>)</li>
-<li><strong>members:</strong> the report log records the request and how many names came back (<a href="https://github.com/coreguild/CORELink/commit/f3b612c7659734eb191b23a6f57e0ed4b7bf0efa">f3b612c</a>)</li>
-<li><strong>members:</strong> one line per guild whether a peer is known by name or tag; gossip is not knowledge; fewer hellos (<a href="https://github.com/coreguild/CORELink/commit/b8501f2bf9bea92fd702728f9e8e5696e45ff3f6">b8501f2</a>)</li>
-<li><strong>report:</strong> /cl report and the /cl status line say "version &lt;number&gt;" in words (<a href="https://github.com/coreguild/CORELink/commit/8a7cdeadbd4ebafcaae73a3d310a795c617cfbe3">8a7cdea</a>)</li>
-</ul>
-<h3>Bug Fixes</h3>
-<ul>
-<li><strong>roster:</strong> the update notice names the guildmate instead of claiming a release, once per version (<a href="https://github.com/coreguild/CORELink/commit/28591f786752d1a6385c6e3fda831249ebb8302e">28591f7</a>)</li>
-<li><strong>ci:</strong> the game-version check fails when the TOC does not list the live interface (<a href="https://github.com/coreguild/CORELink/commit/4c5b3aa2497bbabcc04d4826687d36b04e39af46">4c5b3aa</a>)</li>
-<li><strong>commands:</strong> plain /cl no longer prints the stale "(0 = success)" hint (<a href="https://github.com/coreguild/CORELink/commit/683fee4616a32507fe21f9c20956cb97d0ef1689">683fee4</a>)</li>
-<li><strong>commands:</strong> /cl who names the guild's courier instead of a realm (<a href="https://github.com/coreguild/CORELink/commit/30579571ef73c67e47d940bdaf350afd3a063add">3057957</a>)</li>
-<li><strong>release:</strong> a release candidate carries its rc number in game and in its zip name (<a href="https://github.com/coreguild/CORELink/commit/1436dac22247230f1c41a2773e2a7e2066c03f73">1436dac</a>)</li>
-<li>clean names and tags sent by other clients and harden the chat handlers (<a href="https://github.com/coreguild/CORELink/commit/ea235d6d6e1a44c0536d74ac624ac421d4412b4b">ea235d6</a>)</li>
-<li><strong>ci:</strong> only an unreachable version server passes with a warning, and only on pull requests (<a href="https://github.com/coreguild/CORELink/commit/0750dea9978016d31d24c9da79f341a434ed91eb">0750dea</a>)</li>
-<li><strong>relay:</strong> the newer-protocol notice needs a packet's shape and skips our own and muted guilds (<a href="https://github.com/coreguild/CORELink/commit/c2efdd51a1f1925ef9e5545b9e825dd23e84d8f4">c2efdd5</a>)</li>
-<li><strong>site:</strong> the candidate card stays hidden when stable has moved past the candidate (<a href="https://github.com/coreguild/CORELink/commit/5fdd8b0907df2e92066c95790d306d8bc0e0c06c">5fdd8b0</a>)</li>
-<li>strip line breaks from relayed text, clean peer cards, and wait ten minutes before forgetting a nickname (<a href="https://github.com/coreguild/CORELink/commit/f103ac11c4723e11c76acf01af314b2490ccd6ba">f103ac1</a>)</li>
-<li><strong>channel:</strong> keep the link-channel name match as it was in 0.2.0 (<a href="https://github.com/coreguild/CORELink/commit/07b26047389b949a090540d0c1ccdf2a81ca48a2">07b2604</a>)</li>
-<li><strong>roster:</strong> a client on a release candidate is told when its release is out (<a href="https://github.com/coreguild/CORELink/commit/7cd81e2bcde79a9d610ff9f80094c4bb9b73d45e">7cd81e2</a>)</li>
-<li><strong>relay:</strong> a line with a quest link is no longer shown more than once in the linked guild (<a href="https://github.com/coreguild/CORELink/commit/c44b7b7261b9e17457ea1da3e7e372045626d18f">c44b7b7</a>)</li>
-<li><strong>relay:</strong> two variants of one item linked back to back are both shown; the line key keeps a link's name (<a href="https://github.com/coreguild/CORELink/commit/e8e486338baba84306b7ad0e637e90e4f747adfb">e8e4863</a>)</li>
-<li><strong>relay:</strong> only quest links are compared by quest id; other links keep their data, the community copy is matched too (<a href="https://github.com/coreguild/CORELink/commit/65f615f51578577df8f82e9ce3afbcb3c6b524f6">65f615f</a>)</li>
-<li><strong>relay:</strong> a line on the link channel is shown under the player who posted it, not the name written in it (<a href="https://github.com/coreguild/CORELink/commit/251a6ab5e061e5b4e3da0ebb54261b2a9373358d">251a6ab</a>)</li>
-<li><strong>relay:</strong> a packet naming another author also loses the rank and nickname it claims, and its poster is no peer (<a href="https://github.com/coreguild/CORELink/commit/973793d70ff2b213179cda8e10456dc63c123400">973793d</a>)</li>
-<li><strong>relay:</strong> a line is dropped when its author is not a possible character name, or a guildmate sends it for another guild (<a href="https://github.com/coreguild/CORELink/commit/aacbda8bf0eb5401eb33ee12feefcb44bc45a1c9">aacbda8</a>)</li>
-<li><strong>relay:</strong> the name rule covers the whole author and only where the game does not name the poster (<a href="https://github.com/coreguild/CORELink/commit/37352253c6bc2d1e32d36ce45b1ac1c8b6447c7b">3735225</a>)</li>
-<li><strong>relay:</strong> a realm after the author's name may use any letters; only spaces, pipes and control bytes are refused (<a href="https://github.com/coreguild/CORELink/commit/b281790bfe02bbb68e3ed91abbc6d53f6b20ffd7">b281790</a>)</li>
-</ul>
-<h3>Documentation</h3>
-<ul>
-<li><strong>skills:</strong> unslop skill, trimmed to this project's prose, run from the self-review when prose changes (<a href="https://github.com/coreguild/CORELink/commit/a0337bb082dd37dbc58b350d8c36bceedfac5753">a0337bb</a>)</li>
-<li><strong>skills:</strong> unslop keeps the repository's own conventions; the self-review reads the file, since it is hidden (<a href="https://github.com/coreguild/CORELink/commit/5fc7d0022a8e98e3d7a0a7f44a35c440c6517fdb">5fc7d00</a>)</li>
-<li><strong>commands:</strong> lastSend ok, not 0, in troubleshooting; describe the /cl who refusal without quoting it (<a href="https://github.com/coreguild/CORELink/commit/5a901326f01b4be1ae0e15e723a2a3fbdb578860">5a90132</a>)</li>
-<li>what a receiver can and cannot tell about a forged line (<a href="https://github.com/coreguild/CORELink/commit/9d13d17dfb477c5de7c4c6ff1a8a8634f84f9608">9d13d17</a>)</li>
-</ul>
-<h3>Maintenance</h3>
-<ul>
-<li><strong>harness:</strong> the version checks fail, not crash, against an addon without the feature (<a href="https://github.com/coreguild/CORELink/commit/49fb02be77738661ac7ae936b7e14f19819a10c7">49fb02b</a>)</li>
-<li><strong>commands:</strong> keep the /cl who check from shifting the who rounds after it (<a href="https://github.com/coreguild/CORELink/commit/d4a4d160d0fd8b4b4c74628bd9673b3afcaf1c03">d4a4d16</a>)</li>
-<li>the fan-out check uses a guildmate who is already an addon user, so the courier does not change (<a href="https://github.com/coreguild/CORELink/commit/ec6c90b858253263091dbd9eb3e0d400e3477070">ec6c90b</a>)</li>
-<li><strong>compat:</strong> the oldest supported release is 0.2.2 (<a href="https://github.com/coreguild/CORELink/commit/9ec23fa67d6fd4fb7825f22eaf101ec33dfc718a">9ec23fa</a>)</li>
-</ul>
-      </details>
-    </article>
+  <section class="band" id="see"><div class="wrap showcase">
+    <div>
+      <p class="kicker">In game</p>
+      <div class="band-head"><h2>What you'll see</h2></div>
+      <p class="band-intro">Linked guilds' messages show up in your guild chat window, with their guild's tag in front.</p>
+      <ul class="legend">
+        <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-link"/></svg></span><span>A tag like <code>[DEUX]</code> means the line came across the link from another guild.</span></li>
+        <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-chat"/></svg></span><span>Your own guild's chat looks the same as always.</span></li>
+        <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-alert"/></svg></span><span>If <code>/cl</code> says <code>NOT CONFIGURED</code>, wait a minute and type <code>/cl reload</code>. Still there? Ask your guild master.</span></li>
+      </ul>
+    </div>
+    <div class="chat" role="img" aria-label="A guild chat window showing a message from a linked guild">
+      <div class="chat-tabs"><span>General</span><span class="on">Guild</span><span>Trade</span></div>
+      <div class="chat-body">
+        <p>[Brannoc]: anyone want to group for a dungeon?</p>
+        <p class="linked"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-link"/></svg><span class="tag">[DEUX]</span> [Tanner Ashvale]: anyone up for a dungeon run?</p>
+        <p>[Mirelle]: count me in, I'll bring snacks</p>
+        <p class="linked"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-link"/></svg><span class="tag">[DEUX]</span> [Tanner Ashvale]: perfect, see you at the stone</p>
+      </div>
+    </div>
+  </div></section>
 
-    <article class="card rc ">
-      <h2>Release candidate</h2>
-      <p class="version">Version 0.3.0-rc1</p>
-      <a class="button secondary" href="rc/CORELink.zip" download>Download RC</a>
-      <p class="meta">For guild leads testing the next version. Published 2026-11-22. Report problems with <code>/cl report</code>.</p>
-      <details class="notes">
-        <summary>What's new in 0.3.0-rc1</summary>
-        <h3><a href="https://github.com/coreguild/CORELink/compare/v0.2.2...v0.3.0-rc1">0.3.0-rc1</a> (2026-11-22)</h3>
-<h3>Features</h3>
-<ul>
-<li><strong>roster:</strong> say once per session when a guildmate runs a newer release (<a href="https://github.com/coreguild/CORELink/commit/126ad2b2225609c0a0a2d64b3f821d23478d9197">126ad2b</a>)</li>
-<li><strong>relay:</strong> say once per session when a linked guild sends a newer protocol than this version reads (<a href="https://github.com/coreguild/CORELink/commit/514005005d19cf1346b4e19bcaeb055f8c845c6f">5140050</a>)</li>
-<li><strong>members:</strong> /cl members lists who is in the link channel, grouped by guild, also in the copy box (<a href="https://github.com/coreguild/CORELink/commit/fa340391f5907ca5796193fead6490c848f1a249">fa34039</a>)</li>
-<li><strong>members:</strong> the report log records the request and how many names came back (<a href="https://github.com/coreguild/CORELink/commit/f3b612c7659734eb191b23a6f57e0ed4b7bf0efa">f3b612c</a>)</li>
-<li><strong>members:</strong> one line per guild whether a peer is known by name or tag; gossip is not knowledge; fewer hellos (<a href="https://github.com/coreguild/CORELink/commit/b8501f2bf9bea92fd702728f9e8e5696e45ff3f6">b8501f2</a>)</li>
-<li><strong>report:</strong> /cl report and the /cl status line say "version &lt;number&gt;" in words (<a href="https://github.com/coreguild/CORELink/commit/8a7cdeadbd4ebafcaae73a3d310a795c617cfbe3">8a7cdea</a>)</li>
-</ul>
-<h3>Bug Fixes</h3>
-<ul>
-<li><strong>roster:</strong> the update notice names the guildmate instead of claiming a release, once per version (<a href="https://github.com/coreguild/CORELink/commit/28591f786752d1a6385c6e3fda831249ebb8302e">28591f7</a>)</li>
-<li><strong>ci:</strong> the game-version check fails when the TOC does not list the live interface (<a href="https://github.com/coreguild/CORELink/commit/4c5b3aa2497bbabcc04d4826687d36b04e39af46">4c5b3aa</a>)</li>
-<li><strong>commands:</strong> plain /cl no longer prints the stale "(0 = success)" hint (<a href="https://github.com/coreguild/CORELink/commit/683fee4616a32507fe21f9c20956cb97d0ef1689">683fee4</a>)</li>
-<li><strong>commands:</strong> /cl who names the guild's courier instead of a realm (<a href="https://github.com/coreguild/CORELink/commit/30579571ef73c67e47d940bdaf350afd3a063add">3057957</a>)</li>
-<li><strong>release:</strong> a release candidate carries its rc number in game and in its zip name (<a href="https://github.com/coreguild/CORELink/commit/1436dac22247230f1c41a2773e2a7e2066c03f73">1436dac</a>)</li>
-<li>clean names and tags sent by other clients and harden the chat handlers (<a href="https://github.com/coreguild/CORELink/commit/ea235d6d6e1a44c0536d74ac624ac421d4412b4b">ea235d6</a>)</li>
-<li><strong>ci:</strong> only an unreachable version server passes with a warning, and only on pull requests (<a href="https://github.com/coreguild/CORELink/commit/0750dea9978016d31d24c9da79f341a434ed91eb">0750dea</a>)</li>
-<li><strong>relay:</strong> the newer-protocol notice needs a packet's shape and skips our own and muted guilds (<a href="https://github.com/coreguild/CORELink/commit/c2efdd51a1f1925ef9e5545b9e825dd23e84d8f4">c2efdd5</a>)</li>
-<li><strong>site:</strong> the candidate card stays hidden when stable has moved past the candidate (<a href="https://github.com/coreguild/CORELink/commit/5fdd8b0907df2e92066c95790d306d8bc0e0c06c">5fdd8b0</a>)</li>
-<li>strip line breaks from relayed text, clean peer cards, and wait ten minutes before forgetting a nickname (<a href="https://github.com/coreguild/CORELink/commit/f103ac11c4723e11c76acf01af314b2490ccd6ba">f103ac1</a>)</li>
-<li><strong>channel:</strong> keep the link-channel name match as it was in 0.2.0 (<a href="https://github.com/coreguild/CORELink/commit/07b26047389b949a090540d0c1ccdf2a81ca48a2">07b2604</a>)</li>
-<li><strong>roster:</strong> a client on a release candidate is told when its release is out (<a href="https://github.com/coreguild/CORELink/commit/7cd81e2bcde79a9d610ff9f80094c4bb9b73d45e">7cd81e2</a>)</li>
-<li><strong>relay:</strong> a line with a quest link is no longer shown more than once in the linked guild (<a href="https://github.com/coreguild/CORELink/commit/c44b7b7261b9e17457ea1da3e7e372045626d18f">c44b7b7</a>)</li>
-<li><strong>relay:</strong> two variants of one item linked back to back are both shown; the line key keeps a link's name (<a href="https://github.com/coreguild/CORELink/commit/e8e486338baba84306b7ad0e637e90e4f747adfb">e8e4863</a>)</li>
-<li><strong>relay:</strong> only quest links are compared by quest id; other links keep their data, the community copy is matched too (<a href="https://github.com/coreguild/CORELink/commit/65f615f51578577df8f82e9ce3afbcb3c6b524f6">65f615f</a>)</li>
-<li><strong>relay:</strong> a line on the link channel is shown under the player who posted it, not the name written in it (<a href="https://github.com/coreguild/CORELink/commit/251a6ab5e061e5b4e3da0ebb54261b2a9373358d">251a6ab</a>)</li>
-<li><strong>relay:</strong> a packet naming another author also loses the rank and nickname it claims, and its poster is no peer (<a href="https://github.com/coreguild/CORELink/commit/973793d70ff2b213179cda8e10456dc63c123400">973793d</a>)</li>
-<li><strong>relay:</strong> a line is dropped when its author is not a possible character name, or a guildmate sends it for another guild (<a href="https://github.com/coreguild/CORELink/commit/aacbda8bf0eb5401eb33ee12feefcb44bc45a1c9">aacbda8</a>)</li>
-<li><strong>relay:</strong> the name rule covers the whole author and only where the game does not name the poster (<a href="https://github.com/coreguild/CORELink/commit/37352253c6bc2d1e32d36ce45b1ac1c8b6447c7b">3735225</a>)</li>
-<li><strong>relay:</strong> a realm after the author's name may use any letters; only spaces, pipes and control bytes are refused (<a href="https://github.com/coreguild/CORELink/commit/b281790bfe02bbb68e3ed91abbc6d53f6b20ffd7">b281790</a>)</li>
-</ul>
-<h3>Documentation</h3>
-<ul>
-<li><strong>skills:</strong> unslop skill, trimmed to this project's prose, run from the self-review when prose changes (<a href="https://github.com/coreguild/CORELink/commit/a0337bb082dd37dbc58b350d8c36bceedfac5753">a0337bb</a>)</li>
-<li><strong>skills:</strong> unslop keeps the repository's own conventions; the self-review reads the file, since it is hidden (<a href="https://github.com/coreguild/CORELink/commit/5fc7d0022a8e98e3d7a0a7f44a35c440c6517fdb">5fc7d00</a>)</li>
-<li><strong>commands:</strong> lastSend ok, not 0, in troubleshooting; describe the /cl who refusal without quoting it (<a href="https://github.com/coreguild/CORELink/commit/5a901326f01b4be1ae0e15e723a2a3fbdb578860">5a90132</a>)</li>
-<li>what a receiver can and cannot tell about a forged line (<a href="https://github.com/coreguild/CORELink/commit/9d13d17dfb477c5de7c4c6ff1a8a8634f84f9608">9d13d17</a>)</li>
-</ul>
-<h3>Maintenance</h3>
-<ul>
-<li><strong>harness:</strong> the version checks fail, not crash, against an addon without the feature (<a href="https://github.com/coreguild/CORELink/commit/49fb02be77738661ac7ae936b7e14f19819a10c7">49fb02b</a>)</li>
-<li><strong>commands:</strong> keep the /cl who check from shifting the who rounds after it (<a href="https://github.com/coreguild/CORELink/commit/d4a4d160d0fd8b4b4c74628bd9673b3afcaf1c03">d4a4d16</a>)</li>
-<li>the fan-out check uses a guildmate who is already an addon user, so the courier does not change (<a href="https://github.com/coreguild/CORELink/commit/ec6c90b858253263091dbd9eb3e0d400e3477070">ec6c90b</a>)</li>
-<li><strong>compat:</strong> the oldest supported release is 0.2.2 (<a href="https://github.com/coreguild/CORELink/commit/9ec23fa67d6fd4fb7825f22eaf101ec33dfc718a">9ec23fa</a>)</li>
-</ul>
-      </details>
-    </article>
-  </section>
+  <section class="band band-soft band-strip" id="commands"><div class="wrap">
+    <p class="kicker">Everyday commands</p>
+    <div class="band-head"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-terminal"/></svg></span><h2>Type these in chat</h2></div>
+    <p class="band-intro">All of them start with <code>/cl</code>. Settings are saved for each character.</p>
+    <div class="cmds">
+      <div class="cmd"><code>/cl</code><p>Shows whether CORELink is on and connected, and lists the commands.</p></div>
+      <div class="cmd"><code>/cl reload</code><p>Reads Guild Information again and reconnects. Try this first when chat stops coming through.</p></div>
+      <div class="cmd"><code>/cl guilds</code><p>Lists the linked guilds heard from in the last 10 minutes.</p></div>
+      <div class="cmd"><code>/cl mute &lt;tag&gt;</code><p>Hides one linked guild's messages, on your screen only.</p></div>
+      <div class="cmd"><code>/cl unmute &lt;tag&gt;</code><p>Shows them again.</p></div>
+      <div class="cmd"><code>/cl nickname &lt;name&gt;</code><p>Sets a nickname shown next to your name, in your guild and the linked guilds.</p></div>
+      <div class="cmd"><code>/cl nickname clear</code><p>Removes your nickname.</p></div>
+      <div class="cmd"><code>/cl on</code> <code>/cl off</code><p>Turns CORELink on or off for this character.</p></div>
+      <div class="cmd"><code>/cl report</code><p>Opens a box with your version and connection details, ready to copy. Share it when you ask for help.</p></div>
+    </div>
+  </div></section>
 
-  <section class="install">
-    <h2>Install</h2>
-    <ol>
-      <li>Unzip. You get a folder named <code>CORELink</code>.</li>
-      <li>Move it into <code>World of Warcraft/_forever_/Interface/AddOns/</code>, replacing any older <code>CORELink</code> folder.</li>
-      <li>Log in, or type <code>/reload</code> if you were already in game. Type <code>/cl report</code>: the first words are the version you are running.</li>
-    </ol>
-    <p>If your guild's Guild Information already has a <code>CORELink:</code> line, you are done. Guild masters: <code>/cl setup &lt;channel&gt; &lt;password&gt; [tag]</code> and paste the line it shows into Guild Information.</p>
-  </section>
+  <section class="band band-deep" id="look"><div class="wrap">
+    <p class="kicker">Make it yours</p>
+    <div class="band-head"><h2>Make chat look your way</h2></div>
+    <p class="band-intro">These only change what you see.</p>
+    <div class="opts">
+      <div class="opt"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-tag"/></svg></span><div><h3>Nicknames</h3><p><code>/cl nicknames on/off</code> shows or hides other people's nicknames.</p></div></div>
+      <div class="opt"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-users"/></svg></span><div><h3>Class colours</h3><p><code>/cl classcolor on/off</code> colours names by class, or not.</p></div></div>
+      <div class="opt"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-star"/></svg></span><div><h3>Officers</h3><p><code>/cl officer on/off</code> highlights officers' messages, or not.</p></div></div>
+      <div class="opt"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-palette"/></svg></span><div><h3>Officer colour</h3><p><code>/cl officercolor</code> opens a colour picker. <code>/cl officercolor RRGGBB</code> sets one directly, <code>/cl officercolor reset</code> puts the default back.</p></div></div>
+      <div class="opt"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-window"/></svg></span><div><h3>Chat window</h3><p><code>/cl window &lt;number&gt;</code> puts linked chat in another window. <code>/cl window</code> on its own puts it back with guild chat.</p></div></div>
+    </div>
+  </div></section>
 
-  <footer>
-    <p>Permanent links: <a href="https://coreguild.github.io/CORELink/latest/CORELink.zip">https://coreguild.github.io/CORELink/latest/CORELink.zip</a> and <a href="https://coreguild.github.io/CORELink/rc/CORELink.zip">https://coreguild.github.io/CORELink/rc/CORELink.zip</a>. Older builds: <code>v/CORELink-&lt;version&gt;.zip</code> (a candidate: <code>v/CORELink-&lt;version&gt;-rcN.zip</code>), their notes: <code>notes/&lt;version&gt;.md</code>. <a href="CHANGELOG.md">Full changelog</a>.</p>
-    <p class="meta">Page updated 2026-11-25 04:04 UTC.</p>
-  </footer>
+  <section class="band" id="know"><div class="wrap">
+    <p class="kicker">Good to know</p>
+    <div class="band-head"><h2>A few things worth knowing</h2></div>
+    <div class="tiles">
+      <div class="tile"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-users"/></svg></span><h3>Friends without the addon</h3><p>Their guild chat still reaches the other guilds, as long as someone in your guild runs CORELink. They just don't see the other guilds' messages themselves.</p></div>
+      <div class="tile"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-download"/></svg></span><h3>Staying up to date</h3><p>CORELink tells you once when a guildmate runs a newer version. Update from CurseForge or the <a href="download.html">download page</a>.</p></div>
+      <div class="tile"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-check"/></svg></span><h3>Your settings</h3><p>Mutes, nicknames and colours are saved for each character separately.</p></div>
+    </div>
+  </div></section>
+
+  <section class="band band-wolf" id="more"><div class="wrap">
+    <p class="kicker">Where next</p>
+    <div class="band-head"><h2>Running a guild, or something's not right?</h2></div>
+    <p class="band-intro">Linking a guild takes one line in Guild Information. Most problems take one command to fix.</p>
+    <div class="exits">
+      <a class="exit" href="guild-masters.html"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-crown"/></svg></span><span><strong>Guild masters</strong><span>Link your guild and every setting</span></span></a>
+      <a class="exit" href="troubleshooting.html"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-wrench"/></svg></span><span><strong>Troubleshooting</strong><span>Common problems and how to read the report</span></span></a>
+    </div>
+  </div></section>
 </main>
+
+<footer class="footer"><div class="wrap">
+  <p>CORELink is a fan-made addon for World of Warcraft: Forever. <a href="download.html">Download</a> &middot; <a href="https://www.curseforge.com/wow/addons/core-link">CurseForge</a> &middot; <a href="CHANGELOG.md">Changelog</a></p>
+</div></footer>
 </body>
 </html>
