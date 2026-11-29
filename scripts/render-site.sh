@@ -46,11 +46,16 @@ STABLE_NOTES=""; if [ -f "$WT/latest/NOTES.md" ]; then STABLE_NOTES=$(notes_html
 RC_NOTES="";     if [ -f "$WT/rc/NOTES.md" ];     then RC_NOTES=$(notes_html < "$WT/rc/NOTES.md"); fi
 UPDATED=$(date -u +'%Y-%m-%d %H:%M UTC')
 CURSEFORGE_URL="https://www.curseforge.com/wow/addons/core-link"
-export STABLE_VERSION RC_VERSION STABLE_DATE RC_DATE RC_CLASS STABLE_NOTES RC_NOTES UPDATED PAGES_URL CURSEFORGE_URL
+STABLE_LABEL=""; if [ -f "$WT/latest/VERSION" ]; then STABLE_LABEL=" &middot; version $STABLE_VERSION"; fi
+export STABLE_VERSION RC_VERSION STABLE_DATE RC_DATE RC_CLASS STABLE_NOTES RC_NOTES UPDATED PAGES_URL CURSEFORGE_URL STABLE_LABEL
 
 # {{NAME}} -> the environment variable of that name, inserted literally (no pattern or & semantics).
-for page in site/*.html; do
-  perl -pe 's/\{\{([A-Z_]+)\}\}/exists $ENV{$1} ? $ENV{$1} : "{{$1}}"/ge' "$page" > "$WT/$(basename "$page")"
+# A page no longer in site/ is removed from the site; every other file in site/ (style, images) is copied as it is.
+for page in "$WT"/*.html; do [ -e "$page" ] && [ ! -e "site/$(basename "$page")" ] && rm "$page"; done
+for file in site/*; do
+  case "$file" in
+    *.html) perl -pe 's/\{\{([A-Z_]+)\}\}/exists $ENV{$1} ? $ENV{$1} : "{{$1}}"/ge' "$file" > "$WT/$(basename "$file")" ;;
+    *) cp "$file" "$WT/" ;;
+  esac
 done
-cp site/style.css site/*.svg site/*.jpg site/*.png "$WT/"
 printf '{"stable":"%s","rc":"%s","updated":"%s"}\n' "$STABLE_VERSION" "$RC_VERSION" "$(date -u +%FT%TZ)" > "$WT/channels.json"

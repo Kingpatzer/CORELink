@@ -60,12 +60,21 @@ for page in $pages; do
 done
 grep -qF "version 1.2.3" "$T/index.html" && echo "PASS site: the guide names the stable version" \
   || { echo "FAIL site: the guide names the stable version"; fail=1; }
+# Each command is its words up to the first argument ("/cl mirror read", "/cl nickname clear"), and must be on a
+# page as a whole: "/cl off" is not found inside "/cl officer".
 missing=0
-for cmd in $(grep -oE '^\| `/cl [a-z]+' docs/COMMANDS.md | sed 's/^| `//' | sort -u | tr ' ' '_'); do
-  cmd=${cmd/_/ }
+guide=$(cd "$T" && cat index.html guild-masters.html troubleshooting.html 2>/dev/null)
+while IFS= read -r cmd; do
   [ "$cmd" = "/cl who" ] && continue
-  if (cd "$T" && cat index.html guild-masters.html troubleshooting.html 2>/dev/null) | grep -qF "<code>$cmd"; then :
+  if printf '%s' "$guide" | grep -qE "<code>$cmd([ <&]|$)"; then :
   else echo "FAIL site: no guide page mentions $cmd"; missing=1; fi
-done
+done < <(grep -oE '^\| `/cl( [a-z]+)*[ `]' docs/COMMANDS.md | sed -e 's/^| `//' -e 's/[ `]$//' | sort -u)
 if [ $missing = 0 ]; then echo "PASS site: the guide pages name every command in docs/COMMANDS.md"; else fail=1; fi
+grep -qF 'download page</a>' "$T/troubleshooting.html" && ! grep -qE 'href="\./">download page' "$T"/*.html \
+  && echo "PASS site: 'download page' links go to download.html" || { echo "FAIL site: a 'download page' link goes elsewhere"; fail=1; }
+# No stable release yet: the guide names no version. A page deleted from site/ leaves the site.
+rm "$T/latest/VERSION"; echo stale > "$T/old-page.html"; bash scripts/render-site.sh "$T" https://example.test/CORELink
+grep -qF "version" <(grep -F 'class="eyebrow"' "$T/index.html") && { echo "FAIL site: no stable: the guide shows a version"; fail=1; } \
+  || echo "PASS site: no stable: the guide shows no version"
+[ -e "$T/old-page.html" ] && { echo "FAIL site: a page gone from site/ stays"; fail=1; } || echo "PASS site: a page gone from site/ is removed"
 exit $fail
