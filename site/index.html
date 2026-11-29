@@ -29,53 +29,91 @@
   <div class="hero-art"><img src="logo.jpg" alt="The CORELink logo: a howling wolf beside a chain link" width="640" height="640"></div>
 </div></section>
 
-<main class="wrap content">
-  <section class="steps">
-    <div class="step"><span class="num">1</span><h3>Install</h3><p>Use the CurseForge app, or <a href="download.html">download the zip</a> and put the <code>CORELink</code> folder in <code>_forever_/Interface/AddOns</code>.</p></div>
-    <div class="step"><span class="num">2</span><h3>Log in</h3><p>CORELink reads its settings from your Guild Information and connects by itself. Nothing to set up.</p></div>
-    <div class="step"><span class="num">3</span><h3>Check</h3><p>Type <code>/cl</code>. You should see <code>ON</code> and <code>joined</code> next to the channel name.</p></div>
-  </section>
+<main>
+  <section class="band band-deep" id="start"><div class="wrap">
+    <p class="kicker">Getting started</p>
+    <div class="band-head"><h2>Three steps, and you're in</h2></div>
+    <p class="band-intro">No setup for members: your guild master has already done it.</p>
+    <div class="chain">
+      <div class="step"><span class="num">1</span><h3>Install</h3><p>Use the CurseForge app, or <a href="download.html">download the zip</a> and put the <code>CORELink</code> folder in <code>_forever_/Interface/AddOns</code>.</p></div>
+      <div class="joint"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-link"/></svg></div>
+      <div class="step"><span class="num">2</span><h3>Log in</h3><p>CORELink reads its settings from your Guild Information and connects by itself.</p></div>
+      <div class="joint"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-link"/></svg></div>
+      <div class="step"><span class="num">3</span><h3>Check</h3><p>Type <code>/cl</code>. You should see <code>ON</code> and <code>joined</code> next to the channel name.</p></div>
+    </div>
+  </div></section>
 
-  <h2>What you'll see</h2>
-  <p>Messages from linked guilds show up in your guild chat window, with the guild's tag in front:</p>
-  <pre>[DEUX] [Tanner Ashvale]: anyone up for a dungeon run?</pre>
-  <p>If <code>/cl</code> says <code>NOT CONFIGURED</code>, the game may not have sent the Guild Information yet. Wait a minute and type <code>/cl reload</code>. If it still says that, ask your guild master.</p>
+  <section class="band" id="see"><div class="wrap showcase">
+    <div>
+      <p class="kicker">In game</p>
+      <div class="band-head"><h2>What you'll see</h2></div>
+      <p class="band-intro">Linked guilds' messages show up in your guild chat window, with their guild's tag in front.</p>
+      <ul class="legend">
+        <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-link"/></svg></span><span>A tag like <code>[DEUX]</code> means the line came across the link from another guild.</span></li>
+        <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-chat"/></svg></span><span>Your own guild's chat looks the same as always.</span></li>
+        <li><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-alert"/></svg></span><span>If <code>/cl</code> says <code>NOT CONFIGURED</code>, wait a minute and type <code>/cl reload</code>. Still there? Ask your guild master.</span></li>
+      </ul>
+    </div>
+    <div class="chat" role="img" aria-label="A guild chat window showing a message from a linked guild">
+      <div class="chat-tabs"><span>General</span><span class="on">Guild</span><span>Trade</span></div>
+      <div class="chat-body">
+        <p>[Brannoc]: anyone want to group for a dungeon?</p>
+        <p class="linked"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-link"/></svg><span class="tag">[DEUX]</span> [Tanner Ashvale]: anyone up for a dungeon run?</p>
+        <p>[Mirelle]: count me in, I'll bring snacks</p>
+        <p class="linked"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-link"/></svg><span class="tag">[DEUX]</span> [Tanner Ashvale]: perfect, see you at the stone</p>
+      </div>
+    </div>
+  </div></section>
 
-  <h2>Everyday commands</h2>
-  <div class="table"><table>
-    <tr><th>Command</th><th>What it does</th></tr>
-    <tr><td><code>/cl</code></td><td>Shows whether CORELink is on and connected, and lists the commands.</td></tr>
-    <tr><td><code>/cl guilds</code></td><td>Lists the linked guilds heard from in the last 10 minutes.</td></tr>
-    <tr><td><code>/cl reload</code></td><td>Reads Guild Information again and reconnects. Try this first when chat stops coming through.</td></tr>
-    <tr><td><code>/cl on</code> / <code>/cl off</code></td><td>Turns CORELink on or off for this character.</td></tr>
-    <tr><td><code>/cl mute &lt;tag&gt;</code></td><td>Hides one linked guild's messages, on your screen only.</td></tr>
-    <tr><td><code>/cl unmute &lt;tag&gt;</code></td><td>Shows them again.</td></tr>
-    <tr><td><code>/cl nickname &lt;name&gt;</code></td><td>Sets a nickname shown next to your name, in your guild and the linked guilds.</td></tr>
-    <tr><td><code>/cl nickname clear</code></td><td>Removes your nickname.</td></tr>
-    <tr><td><code>/cl report</code></td><td>Opens a box with your version and connection details, ready to copy. Share it when you ask for help.</td></tr>
-  </table></div>
+  <section class="band band-soft band-strip" id="commands"><div class="wrap">
+    <p class="kicker">Everyday commands</p>
+    <div class="band-head"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-terminal"/></svg></span><h2>Type these in chat</h2></div>
+    <p class="band-intro">All of them start with <code>/cl</code>. Settings are saved for each character.</p>
+    <div class="cmds">
+      <div class="cmd"><code>/cl</code><p>Shows whether CORELink is on and connected, and lists the commands.</p></div>
+      <div class="cmd"><code>/cl reload</code><p>Reads Guild Information again and reconnects. Try this first when chat stops coming through.</p></div>
+      <div class="cmd"><code>/cl guilds</code><p>Lists the linked guilds heard from in the last 10 minutes.</p></div>
+      <div class="cmd"><code>/cl mute &lt;tag&gt;</code><p>Hides one linked guild's messages, on your screen only.</p></div>
+      <div class="cmd"><code>/cl unmute &lt;tag&gt;</code><p>Shows them again.</p></div>
+      <div class="cmd"><code>/cl nickname &lt;name&gt;</code><p>Sets a nickname shown next to your name, in your guild and the linked guilds.</p></div>
+      <div class="cmd"><code>/cl nickname clear</code><p>Removes your nickname.</p></div>
+      <div class="cmd"><code>/cl on</code> <code>/cl off</code><p>Turns CORELink on or off for this character.</p></div>
+      <div class="cmd"><code>/cl report</code><p>Opens a box with your version and connection details, ready to copy. Share it when you ask for help.</p></div>
+    </div>
+  </div></section>
 
-  <h2>Make chat look your way</h2>
-  <p>These only change what you see.</p>
-  <div class="table"><table>
-    <tr><th>Command</th><th>What it does</th></tr>
-    <tr><td><code>/cl nicknames on/off</code></td><td>Shows or hides other people's nicknames.</td></tr>
-    <tr><td><code>/cl classcolor on/off</code></td><td>Colours names by class, or not.</td></tr>
-    <tr><td><code>/cl officer on/off</code></td><td>Highlights officers' messages, or not.</td></tr>
-    <tr><td><code>/cl officercolor</code></td><td>Opens a colour picker for officers' messages. <code>/cl officercolor RRGGBB</code> sets a colour directly, <code>/cl officercolor reset</code> puts the default back.</td></tr>
-    <tr><td><code>/cl window &lt;number&gt;</code></td><td>Puts linked chat in a different chat window. <code>/cl window</code> on its own puts it back with guild chat.</td></tr>
-  </table></div>
+  <section class="band band-deep" id="look"><div class="wrap">
+    <p class="kicker">Make it yours</p>
+    <div class="band-head"><h2>Make chat look your way</h2></div>
+    <p class="band-intro">These only change what you see.</p>
+    <div class="opts">
+      <div class="opt"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-tag"/></svg></span><div><h3>Nicknames</h3><p><code>/cl nicknames on/off</code> shows or hides other people's nicknames.</p></div></div>
+      <div class="opt"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-users"/></svg></span><div><h3>Class colours</h3><p><code>/cl classcolor on/off</code> colours names by class, or not.</p></div></div>
+      <div class="opt"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-star"/></svg></span><div><h3>Officers</h3><p><code>/cl officer on/off</code> highlights officers' messages, or not.</p></div></div>
+      <div class="opt"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-palette"/></svg></span><div><h3>Officer colour</h3><p><code>/cl officercolor</code> opens a colour picker. <code>/cl officercolor RRGGBB</code> sets one directly, <code>/cl officercolor reset</code> puts the default back.</p></div></div>
+      <div class="opt"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-window"/></svg></span><div><h3>Chat window</h3><p><code>/cl window &lt;number&gt;</code> puts linked chat in another window. <code>/cl window</code> on its own puts it back with guild chat.</p></div></div>
+    </div>
+  </div></section>
 
-  <h2>Good to know</h2>
-  <div class="tiles">
-    <div class="tile"><h3>Friends without the addon</h3><p>Their guild chat is still carried to the other guilds, as long as someone in your guild runs CORELink. They just don't see the other guilds' messages themselves.</p></div>
-    <div class="tile"><h3>Staying up to date</h3><p>CORELink tells you once when a guildmate runs a newer version. Update from CurseForge or the <a href="download.html">download page</a>.</p></div>
-    <div class="tile"><h3>Your settings</h3><p>Mutes, nicknames and colours are saved for each character separately.</p></div>
-  </div>
+  <section class="band" id="know"><div class="wrap">
+    <p class="kicker">Good to know</p>
+    <div class="band-head"><h2>A few things worth knowing</h2></div>
+    <div class="tiles">
+      <div class="tile"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-users"/></svg></span><h3>Friends without the addon</h3><p>Their guild chat still reaches the other guilds, as long as someone in your guild runs CORELink. They just don't see the other guilds' messages themselves.</p></div>
+      <div class="tile"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-download"/></svg></span><h3>Staying up to date</h3><p>CORELink tells you once when a guildmate runs a newer version. Update from CurseForge or the <a href="download.html">download page</a>.</p></div>
+      <div class="tile"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-check"/></svg></span><h3>Your settings</h3><p>Mutes, nicknames and colours are saved for each character separately.</p></div>
+    </div>
+  </div></section>
 
-  <div class="callout">
-    <p><strong>Running a guild?</strong> Linking takes one line in Guild Information: see <a href="guild-masters.html">Guild masters</a>. <strong>Something not working?</strong> See <a href="troubleshooting.html">Troubleshooting</a>.</p>
-  </div>
+  <section class="band band-wolf" id="more"><div class="wrap">
+    <p class="kicker">Where next</p>
+    <div class="band-head"><h2>Running a guild, or something's not right?</h2></div>
+    <p class="band-intro">Linking a guild takes one line in Guild Information. Most problems take one command to fix.</p>
+    <div class="exits">
+      <a class="exit" href="guild-masters.html"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-crown"/></svg></span><span><strong>Guild masters</strong><span>Link your guild and every setting</span></span></a>
+      <a class="exit" href="troubleshooting.html"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-wrench"/></svg></span><span><strong>Troubleshooting</strong><span>Common problems and how to read the report</span></span></a>
+    </div>
+  </div></section>
 </main>
 
 <footer class="footer"><div class="wrap">

@@ -20,8 +20,10 @@
   <p class="lede">One addon folder. The easiest way to stay up to date is the <a href="{{CURSEFORGE_URL}}">CurseForge app</a>; the zip below is the same addon.</p>
 </div></section>
 
-<main class="wrap content">
-  <section class="cards">
+<main>
+
+  <section class="band " id="get"><div class="wrap">
+    <section class="cards">
     <article class="card stable">
       <h2>Stable</h2>
       <p class="version">Version {{STABLE_VERSION}}</p>
@@ -44,14 +46,30 @@
       </details>
     </article>
   </section>
+  </div></section>
 
-  <h2>Install</h2>
-  <ol class="install">
-    <li>Unzip. You get a folder named <code>CORELink</code>.</li>
-    <li>Move it into <code>World of Warcraft/_forever_/Interface/AddOns/</code>, replacing any older <code>CORELink</code> folder.</li>
-    <li>Log in, or type <code>/reload</code> if you were already in game. Type <code>/cl report</code>: the first words are the version you are running.</li>
-  </ol>
-  <p>If your guild's Guild Information already has a <code>CORELink:</code> line, you're done: see the <a href="./">guide</a>. Guild masters: <a href="guild-masters.html">link your guild</a>.</p>
+  <section class="band band-deep" id="install"><div class="wrap">
+    <p class="kicker">Install</p>
+    <div class="band-head"><h2>From zip to guild chat</h2></div>
+    <div class="chain">
+      <div class="step"><span class="num">1</span><h3>Unzip</h3><p>You get a folder named <code>CORELink</code>.</p></div>
+      <div class="joint"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-link"/></svg></div>
+      <div class="step"><span class="num">2</span><h3>Move it</h3><p>Into <code>World of Warcraft/_forever_/Interface/AddOns/</code>, replacing any older <code>CORELink</code> folder.</p></div>
+      <div class="joint"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-link"/></svg></div>
+      <div class="step"><span class="num">3</span><h3>Log in</h3><p>Or type <code>/reload</code> if you're already in game. <code>/cl report</code> starts with the version you run.</p></div>
+    </div>
+  </div></section>
+
+  <section class="band band-wolf"><div class="wrap">
+    <p class="kicker">Where next</p>
+    <div class="band-head"><h2>All set?</h2></div>
+    <p class="band-intro">If your guild's Guild Information already has a <code>CORELink:</code> line, you're done.</p>
+    <div class="exits">
+      <a class="exit" href="./"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-book"/></svg></span><span><strong>The guide</strong><span>What you'll see and everyday commands</span></span></a>
+      <a class="exit" href="guild-masters.html"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-crown"/></svg></span><span><strong>Guild masters</strong><span>Link your guild</span></span></a>
+    </div>
+  </div></section>
+
 </main>
 
 <footer class="footer"><div class="wrap">

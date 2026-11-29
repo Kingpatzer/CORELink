@@ -20,82 +20,113 @@
   <p class="lede">Linking a guild takes one line in Guild Information. Every member's addon reads it at login.</p>
 </div></section>
 
-<main class="wrap content">
+<main>
 
-  <h2>Link your guild</h2>
-  <p>Agree on a channel name and password with the other guild masters first. Every linked guild uses the same two. Both must be single words, and the channel name should be hard to guess. Each guild picks its own tag of up to eight characters. The tag is shown in brackets before the player's name.</p>
-  <ol>
-    <li>Type <code>/cl setup &lt;channel&gt; &lt;password&gt; &lt;tag&gt;</code>, for example <code>/cl setup corelink7100 hearth CORE</code>.</li>
-    <li>A box opens with your guild's line. Copy it, paste it on its own line in Guild Information and save.</li>
-    <li>Ask someone in another linked guild to say something in guild chat. Check you see it with their tag, then answer.</li>
-  </ol>
-  <p>Members already online can type <code>/cl reload</code> to pick up the line straight away. Otherwise they get it within five minutes.</p>
-  <p>Two guilds sharing a channel, each saving only its own line:</p>
-  <pre>CORELink: corelink7100 hearth CORE 1
+  <section class="band band-deep" id="link"><div class="wrap">
+    <p class="kicker">Link your guild</p>
+    <div class="band-head"><h2>One line in Guild Information</h2></div>
+    <p class="band-intro">Agree on a channel name and password with the other guild masters first. Every linked guild uses the same two. Both must be single words, and the channel name should be hard to guess. Each guild picks its own tag of up to eight characters, shown in brackets before the player's name.</p>
+    <div class="chain">
+      <div class="step"><span class="num">1</span><h3>Set up</h3><p>Type <code>/cl setup &lt;channel&gt; &lt;password&gt; &lt;tag&gt;</code>, for example <code>/cl setup corelink7100 hearth CORE</code>.</p></div>
+      <div class="joint"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-link"/></svg></div>
+      <div class="step"><span class="num">2</span><h3>Save the line</h3><p>A box opens with your guild's line. Copy it, paste it on its own line in Guild Information and save.</p></div>
+      <div class="joint"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-link"/></svg></div>
+      <div class="step"><span class="num">3</span><h3>Say hello</h3><p>Ask someone in another linked guild to say something in guild chat. Check you see it with their tag, then answer.</p></div>
+    </div>
+    <p style="margin-top:28px">Two guilds sharing a channel, each saving only its own line: the first goes in CORE's Guild Information, the second in CORE Deux's.</p>
+    <pre>CORELink: corelink7100 hearth CORE 1
 CORELink: corelink7100 hearth DEUX 1</pre>
-  <p>The first line goes in CORE's Guild Information, the second in CORE Deux's.</p>
+    <p>Members already online can type <code>/cl reload</code> to pick up the line straight away. Otherwise they get it within five minutes.</p>
+  </div></section>
 
-  <h2>The Guild Information line</h2>
-  <pre>CORELink: &lt;channel&gt; &lt;password|-&gt; [tag|-] [officer rank] [club=&lt;community&gt;] [echo=on]</pre>
-  <p>Square brackets mark optional parts. Leave the brackets out of the line you save.</p>
-  <div class="table"><table>
-    <tr><th>Part</th><th>What it means</th></tr>
-    <tr><td><code>channel</code></td><td>The shared channel. The same in every linked guild.</td></tr>
-    <tr><td><code>password</code></td><td>The channel password, the same in every guild. Use <code>-</code> for none.</td></tr>
-    <tr><td><code>tag</code></td><td>Your guild's tag, up to eight characters, different from the other guilds'. Use <code>-</code> or leave it out to have CORELink make one from the guild name.</td></tr>
-    <tr><td><code>officer rank</code></td><td>Ranks 0 up to this number are shown as officers. Rank 0 is the guild master. The default is 1.</td></tr>
-    <tr><td><code>club=</code></td><td>Also mirror chat into a WoW Community. See below.</td></tr>
-    <tr><td><code>echo=on</code></td><td>One addon user in your guild re-posts linked messages into real guild chat, so members without CORELink can read them. Try it in a test guild first.</td></tr>
-  </table></div>
-  <p>An old <code>guilds=</code> list at the end of the line is still accepted and does nothing since 0.2.1. You can delete it.</p>
+  <section class="band band-soft band-strip" id="line"><div class="wrap">
+    <p class="kicker">The Guild Information line</p>
+    <div class="band-head"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-book"/></svg></span><h2>What each part means</h2></div>
+    <p class="band-intro">Square brackets mark optional parts. Leave the brackets out of the line you save.</p>
+    <pre class="anatomy">CORELink: <span class="a1">&lt;channel&gt;</span><span class="a2">&lt;password|-&gt;</span><span class="a3">[tag|-]</span><span class="a4">[officer rank]</span>[club=&lt;community&gt;] [echo=on]</pre>
+    <div class="cmds">
+      <div class="cmd"><code>channel</code><p>The shared channel. The same in every linked guild.</p></div>
+      <div class="cmd"><code>password</code><p>The channel password, the same in every guild. Use <code>-</code> for none.</p></div>
+      <div class="cmd"><code>tag</code><p>Your guild's tag, up to eight characters, different from the other guilds'. Use <code>-</code> or leave it out to have CORELink make one from the guild name.</p></div>
+      <div class="cmd"><code>officer rank</code><p>Ranks 0 up to this number are shown as officers. Rank 0 is the guild master. The default is 1.</p></div>
+      <div class="cmd"><code>club=</code><p>Also mirror chat into a WoW Community. See <a href="#community">below</a>.</p></div>
+      <div class="cmd"><code>echo=on</code><p>One addon user in your guild re-posts linked messages into real guild chat, so members without CORELink can read them. Try it in a test guild first.</p></div>
+    </div>
+    <p class="note"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-alert"/></svg><span>An old <code>guilds=</code> list at the end of the line is still accepted and does nothing since 0.2.1. You can delete it.</span></p>
+  </div></section>
 
-  <h2>Admin commands</h2>
-  <p>These change the settings on your own client. To share a change with your guild, run <code>/cl publish</code> and save the line it shows in Guild Information.</p>
-  <div class="table"><table>
-    <tr><th>Command</th><th>What it does</th></tr>
-    <tr><td><code>/cl setup &lt;channel&gt; &lt;password&gt; [tag]</code></td><td>Sets up CORELink and shows the line for Guild Information. Use <code>-</code> for no password.</td></tr>
-    <tr><td><code>/cl publish</code></td><td>Shows the current line again.</td></tr>
-    <tr><td><code>/cl channel &lt;name&gt;</code></td><td>Changes the channel name.</td></tr>
-    <tr><td><code>/cl password &lt;password&gt;</code></td><td>Changes the channel password.</td></tr>
-    <tr><td><code>/cl tag &lt;tag&gt;</code></td><td>Changes the guild tag.</td></tr>
-    <tr><td><code>/cl officerrank &lt;n&gt;</code></td><td>Shows ranks 0 to <code>n</code> as officers.</td></tr>
-    <tr><td><code>/cl clear</code></td><td>Forgets the connection settings on this client.</td></tr>
-  </table></div>
-  <p>The line contains the channel password. Don't paste it in public chat or screenshots.</p>
+  <section class="band " id="admin"><div class="wrap">
+    <p class="kicker">Admin commands</p>
+    <div class="band-head"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-crown"/></svg></span><h2>Change your guild's settings</h2></div>
+    <p class="band-intro">These change the settings on your own client. To share a change with your guild, run <code>/cl publish</code> and save the line it shows in Guild Information.</p>
+    <div class="cmds">
+      <div class="cmd"><code>/cl setup &lt;channel&gt; &lt;password&gt; [tag]</code><p>Sets up CORELink and shows the line for Guild Information. Use <code>-</code> for no password.</p></div>
+      <div class="cmd"><code>/cl publish</code><p>Shows the current line again.</p></div>
+      <div class="cmd"><code>/cl channel &lt;name&gt;</code><p>Changes the channel name.</p></div>
+      <div class="cmd"><code>/cl password &lt;password&gt;</code><p>Changes the channel password.</p></div>
+      <div class="cmd"><code>/cl tag &lt;tag&gt;</code><p>Changes the guild tag.</p></div>
+      <div class="cmd"><code>/cl officerrank &lt;n&gt;</code><p>Shows ranks 0 to <code>n</code> as officers.</p></div>
+      <div class="cmd"><code>/cl clear</code><p>Forgets the connection settings on this client.</p></div>
+    </div>
+    <p class="note"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-alert"/></svg><span>The line contains the channel password. Don't paste it in public chat or screenshots.</span></p>
+  </div></section>
 
-  <h2>How messages get across</h2>
-  <p>Each member's addon posts their own guild chat into the shared channel. For members without CORELink, one addon user in the guild, the <strong>courier</strong>, carries their lines to addon users in the other guilds, the <strong>peers</strong>. CORELink picks the courier by itself.</p>
-  <div class="table"><table>
-    <tr><th>Command</th><th>What it does</th></tr>
-    <tr><td><code>/cl members</code></td><td>Lists everyone in the link channel right now, grouped by guild, and puts the list in the copy box. Run it again a few seconds later: anyone still under "guild not known" has no addon or didn't answer.</td></tr>
-    <tr><td><code>/cl peers</code></td><td>Lists addon users in the other guilds and when they were last heard from.</td></tr>
-    <tr><td><code>/cl hello &lt;First Surname&gt;</code></td><td>Contacts an addon user in another guild by character name. They show in <code>/cl peers</code> once they answer.</td></tr>
-    <tr><td><code>/cl whisper on/off</code></td><td>Lets this client be the courier and pass on lines it receives from other couriers. On by default.</td></tr>
-    <tr><td><code>/cl echo on/off</code></td><td>Lets this client re-post linked messages into guild chat. On by default, and only used when the line has <code>echo=on</code>.</td></tr>
-  </table></div>
+  <section class="band band-deep" id="relay"><div class="wrap">
+    <p class="kicker">How messages get across</p>
+    <div class="band-head"><h2>Couriers and peers</h2></div>
+    <p class="band-intro">Each member's addon posts their own guild chat into the shared channel. For members without CORELink, one addon user in the guild, the courier, carries their lines to addon users in the other guilds, the peers. CORELink picks the courier by itself.</p>
+    <div class="flow">
+      <div class="node"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-users"/></svg></span><strong>Your guild</strong><span>members with and without the addon</span></div>
+      <div class="joint"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-link"/></svg></div>
+      <div class="node"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-chat"/></svg></span><strong>The shared channel</strong><span>and the courier, for members without it</span></div>
+      <div class="joint"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-link"/></svg></div>
+      <div class="node"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-users"/></svg></span><strong>Linked guilds</strong><span>their peers show it in guild chat</span></div>
+    </div>
+    <div class="cmds">
+      <div class="cmd"><code>/cl members</code><p>Lists everyone in the link channel right now, grouped by guild, and puts the list in the copy box. Run it again a few seconds later: anyone still under "guild not known" has no addon or didn't answer.</p></div>
+      <div class="cmd"><code>/cl peers</code><p>Lists addon users in the other guilds and when they were last heard from.</p></div>
+      <div class="cmd"><code>/cl hello &lt;First Surname&gt;</code><p>Contacts an addon user in another guild by character name. They show in <code>/cl peers</code> once they answer.</p></div>
+      <div class="cmd"><code>/cl whisper on/off</code><p>Lets this client be the courier and pass on lines it receives from other couriers. On by default.</p></div>
+      <div class="cmd"><code>/cl echo on/off</code><p>Lets this client re-post linked messages into guild chat. On by default, and only used when the line has <code>echo=on</code>.</p></div>
+    </div>
+  </div></section>
 
-  <h2>Mirror chat into a WoW Community</h2>
-  <ol>
-    <li>Create a World of Warcraft Community with a unique short name, and invite the members who should have it.</li>
-    <li>Add <code>club=&lt;short name&gt;</code> to each guild's line. If the line still has an old <code>guilds=</code> list, put <code>club=</code> before it: everything after <code>guilds=</code> is read as guild names. The Community's number or its full name without spaces also work.</li>
-    <li>In the Community settings, add one channel per linked guild. Name each one after the guild's tag and put <code>CORELink</code> in its description.</li>
-  </ol>
-  <p>Members can read the Community's messages in guild chat without adding its channel to a chat tab.</p>
-  <div class="table"><table>
-    <tr><th>Command</th><th>What it does</th></tr>
-    <tr><td><code>/cl mirror on/off</code></td><td>Turns reading and posting to the Community on or off.</td></tr>
-    <tr><td><code>/cl mirror read on/off</code></td><td>Shows or hides the Community's messages in guild chat.</td></tr>
-    <tr><td><code>/cl mirror post on/off</code></td><td>Starts or stops posting your guild messages to the Community.</td></tr>
-    <tr><td><code>/cl mirror hide on/off</code></td><td>Hides or shows the original Community messages in chat tabs where you added that channel.</td></tr>
-  </table></div>
+  <section class="band band-soft band-strip" id="community"><div class="wrap">
+    <p class="kicker">Community mirroring</p>
+    <div class="band-head"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-window"/></svg></span><h2>Mirror chat into a WoW Community</h2></div>
+    <ol>
+      <li>Create a World of Warcraft Community with a unique short name, and invite the members who should have it.</li>
+      <li>Add <code>club=&lt;short name&gt;</code> to each guild's line. If the line still has an old <code>guilds=</code> list, put <code>club=</code> before it: everything after <code>guilds=</code> is read as guild names. The Community's number or its full name without spaces also work.</li>
+      <li>In the Community settings, add one channel per linked guild. Name each one after the guild's tag and put <code>CORELink</code> in its description.</li>
+    </ol>
+    <p>Members can read the Community's messages in guild chat without adding its channel to a chat tab.</p>
+    <div class="cmds">
+      <div class="cmd"><code>/cl mirror on/off</code><p>Turns reading and posting to the Community on or off.</p></div>
+      <div class="cmd"><code>/cl mirror read on/off</code><p>Shows or hides the Community's messages in guild chat.</p></div>
+      <div class="cmd"><code>/cl mirror post on/off</code><p>Starts or stops posting your guild messages to the Community.</p></div>
+      <div class="cmd"><code>/cl mirror hide on/off</code><p>Hides or shows the original Community messages in chat tabs where you added that channel.</p></div>
+    </div>
+  </div></section>
 
-  <h2>When something breaks</h2>
-  <div class="table"><table>
-    <tr><th>Command</th><th>What it does</th></tr>
-    <tr><td><code>/cl report</code></td><td>Version, connection status and recent events in a copy box. Ask members for this first.</td></tr>
-    <tr><td><code>/cl debug on/off</code></td><td>Shows the addon's debug messages in chat as they happen.</td></tr>
-  </table></div>
-  <p>See <a href="troubleshooting.html">Troubleshooting</a> for common problems and what each part of the report means.</p>
+  <section class="band " id="broken"><div class="wrap">
+    <p class="kicker">When something breaks</p>
+    <div class="band-head"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-wrench"/></svg></span><h2>Find out what's wrong</h2></div>
+    <div class="cmds">
+      <div class="cmd"><code>/cl report</code><p>Version, connection status and recent events in a copy box. Ask members for this first.</p></div>
+      <div class="cmd"><code>/cl debug on/off</code><p>Shows the addon's debug messages in chat as they happen.</p></div>
+    </div>
+  </div></section>
+
+  <section class="band band-wolf"><div class="wrap">
+    <p class="kicker">Where next</p>
+    <div class="band-head"><h2>Back to the basics</h2></div>
+    <p class="band-intro">Everything members need is on the guide; common problems are on troubleshooting.</p>
+    <div class="exits">
+      <a class="exit" href="./"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-book"/></svg></span><span><strong>The guide</strong><span>Install, check and everyday commands</span></span></a>
+      <a class="exit" href="troubleshooting.html"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-wrench"/></svg></span><span><strong>Troubleshooting</strong><span>Common problems and the report fields</span></span></a>
+    </div>
+  </div></section>
+
 </main>
 
 <footer class="footer"><div class="wrap">
