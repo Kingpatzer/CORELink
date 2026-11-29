@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Render the download page from a gh-pages checkout: index.html, channels.json and style.css.
+# Render the site into a gh-pages checkout: every site/*.html (index.html is the guide, download.html the
+# downloads), style.css and channels.json.
 #
 #   scripts/render-site.sh <gh-pages dir> <pages url>
 #
 # Reads <dir>/latest/{VERSION,DATE,NOTES.md} and <dir>/rc/{VERSION,DATE,NOTES.md}. NOTES.md is the markdown
 # changelog section the release wrote; it is converted to minimal escaped HTML and inserted into
-# site/index.template.html by plain-text substitution, so & < > and newlines in commit messages are safe (#27).
+# the pages by plain-text substitution, so & < > and newlines in commit messages are safe (#27).
 # Called by scripts/release.sh; tests/site-render.sh runs it on a fixture.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -44,9 +45,17 @@ if rc_ahead; then RC_CLASS="show"; fi
 STABLE_NOTES=""; if [ -f "$WT/latest/NOTES.md" ]; then STABLE_NOTES=$(notes_html < "$WT/latest/NOTES.md"); fi
 RC_NOTES="";     if [ -f "$WT/rc/NOTES.md" ];     then RC_NOTES=$(notes_html < "$WT/rc/NOTES.md"); fi
 UPDATED=$(date -u +'%Y-%m-%d %H:%M UTC')
-export STABLE_VERSION RC_VERSION STABLE_DATE RC_DATE RC_CLASS STABLE_NOTES RC_NOTES UPDATED PAGES_URL
+CURSEFORGE_URL="https://www.curseforge.com/wow/addons/core-link"
+STABLE_LABEL=""; if [ -f "$WT/latest/VERSION" ]; then STABLE_LABEL=" &middot; version $STABLE_VERSION"; fi
+export STABLE_VERSION RC_VERSION STABLE_DATE RC_DATE RC_CLASS STABLE_NOTES RC_NOTES UPDATED PAGES_URL CURSEFORGE_URL STABLE_LABEL
 
 # {{NAME}} -> the environment variable of that name, inserted literally (no pattern or & semantics).
-perl -pe 's/\{\{([A-Z_]+)\}\}/exists $ENV{$1} ? $ENV{$1} : "{{$1}}"/ge' site/index.template.html > "$WT/index.html"
-cp site/style.css "$WT/style.css"
+# A page no longer in site/ is removed from the site; every other file in site/ (style, images) is copied as it is.
+for page in "$WT"/*.html; do [ -e "$page" ] && [ ! -e "site/$(basename "$page")" ] && rm "$page"; done
+for file in site/*; do
+  case "$file" in
+    *.html) perl -pe 's/\{\{([A-Z_]+)\}\}/exists $ENV{$1} ? $ENV{$1} : "{{$1}}"/ge' "$file" > "$WT/$(basename "$file")" ;;
+    *) cp "$file" "$WT/" ;;
+  esac
+done
 printf '{"stable":"%s","rc":"%s","updated":"%s"}\n' "$STABLE_VERSION" "$RC_VERSION" "$(date -u +%FT%TZ)" > "$WT/channels.json"

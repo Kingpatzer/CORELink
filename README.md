@@ -6,7 +6,7 @@ CORELink works much like [GreenWall](https://www.curseforge.com/wow/addons/green
 
 ## Install CORELink
 
-1. Open the [CORELink download page](https://coreguild.github.io/CORELink/) and download the stable ZIP.
+1. Install it with the [CurseForge app](https://www.curseforge.com/wow/addons/core-link), or open the [CORELink download page](https://coreguild.github.io/CORELink/download.html) and download the stable ZIP.
 2. Unzip the download and move the `CORELink` folder into `World of Warcraft/_forever_/Interface/AddOns/`. If you're updating, replace the old `CORELink` folder.
 3. Start WoW, or type `/reload` if you're already logged in.
 4. Type `/cl` in chat. When the addon is ready, the status shows `ON` and `joined` next to the channel name.
