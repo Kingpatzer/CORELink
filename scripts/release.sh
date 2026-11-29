@@ -20,7 +20,7 @@
 # commit links), built from the commits since the previous tag (rc: since rcN-1 or the last release; final: since
 # the last release). They go on the GitHub release, are prepended to CHANGELOG.md on gh-pages, and are shown on the
 # download page. --notes adds a paragraph on top.
-# Downloads are published to the gh-pages branch at permanent URLs (see site/index.template.html).
+# Downloads are published to the gh-pages branch at permanent URLs (see site/download.html).
 # Normally run by the "release" GitHub Actions workflow (Run workflow, pick the branch); works locally from a
 # clean, pushed branch.
 set -euo pipefail

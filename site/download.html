@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download CORELink</title>
+<meta name="description" content="Download the CORELink addon for World of Warcraft: Forever. Stable release and release-candidate channels.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="brand" href="./"><img class="mark" src="favicon.png" alt="" width="28" height="28">CORELink</a>
+  <nav><a href="./">Guide</a><a href="guild-masters.html">Guild masters</a><a href="troubleshooting.html">Troubleshooting</a></nav>
+  <div class="cta"><a class="button ghost" href="{{CURSEFORGE_URL}}">CurseForge</a><a class="button" href="download.html" aria-current="page">Download</a></div>
+</div></header>
+
+<section class="hero small"><div class="wrap">
+  <h1>Download</h1>
+  <p class="lede">One addon folder. The easiest way to stay up to date is the <a href="{{CURSEFORGE_URL}}">CurseForge app</a>; the zip below is the same addon.</p>
+</div></section>
+
+<main>
+
+  <section class="band" id="get"><div class="wrap">
+    <section class="cards">
+    <article class="card stable">
+      <h2>Stable</h2>
+      <p class="version">Version {{STABLE_VERSION}}</p>
+      <a class="button big" href="latest/CORELink.zip" download>Download CORELink.zip</a>
+      <p class="meta">What everyone in the guild should run. Published {{STABLE_DATE}}.</p>
+      <details class="notes" open>
+        <summary>What's new in {{STABLE_VERSION}}</summary>
+        {{STABLE_NOTES}}
+      </details>
+    </article>
+
+    <article class="card rc {{RC_CLASS}}">
+      <h2>Release candidate</h2>
+      <p class="version">Version {{RC_VERSION}}</p>
+      <a class="button big ghost" href="rc/CORELink.zip" download>Download RC</a>
+      <p class="meta">For guild leads testing the next version. Published {{RC_DATE}}. Report problems with <code>/cl report</code>.</p>
+      <details class="notes">
+        <summary>What's new in {{RC_VERSION}}</summary>
+        {{RC_NOTES}}
+      </details>
+    </article>
+  </section>
+  </div></section>
+
+  <section class="band band-deep" id="install"><div class="wrap">
+    <p class="kicker">Install</p>
+    <div class="band-head"><h2>From zip to guild chat</h2></div>
+    <div class="chain">
+      <div class="step"><span class="num">1</span><h3>Unzip</h3><p>You get a folder named <code>CORELink</code>.</p></div>
+      <div class="joint"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-link"/></svg></div>
+      <div class="step"><span class="num">2</span><h3>Move it</h3><p>Into <code>World of Warcraft/_forever_/Interface/AddOns/</code>, replacing any older <code>CORELink</code> folder.</p></div>
+      <div class="joint"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-link"/></svg></div>
+      <div class="step"><span class="num">3</span><h3>Log in</h3><p>Or type <code>/reload</code> if you're already in game. <code>/cl report</code> starts with the version you run.</p></div>
+    </div>
+  </div></section>
+
+  <section class="band band-wolf"><div class="wrap">
+    <p class="kicker">Where next</p>
+    <div class="band-head"><h2>All set?</h2></div>
+    <p class="band-intro">If your guild's Guild Information already has a <code>CORELink:</code> line, you're done.</p>
+    <div class="exits">
+      <a class="exit" href="./"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-book"/></svg></span><span><strong>The guide</strong><span>What you'll see and everyday commands</span></span></a>
+      <a class="exit" href="guild-masters.html"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-crown"/></svg></span><span><strong>Guild masters</strong><span>Link your guild</span></span></a>
+    </div>
+  </div></section>
+
+</main>
+
+<footer class="footer"><div class="wrap">
+  <p>Permanent links: <a href="{{PAGES_URL}}/latest/CORELink.zip">{{PAGES_URL}}/latest/CORELink.zip</a> and <a href="{{PAGES_URL}}/rc/CORELink.zip">{{PAGES_URL}}/rc/CORELink.zip</a>. Older builds: <code>v/CORELink-&lt;version&gt;.zip</code> (a candidate: <code>v/CORELink-&lt;version&gt;-rcN.zip</code>), their notes: <code>notes/&lt;version&gt;.md</code>. <a href="CHANGELOG.md">Full changelog</a>.</p>
+  <p>Page updated {{UPDATED}}.</p>
+</div></footer>
+</body>
+</html>

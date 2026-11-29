@@ -9,14 +9,14 @@ AI agents (and people using one) read [AGENTS.md](../AGENTS.md) and `agents/`.
 | Path | What it is |
 |---|---|
 | `CORELink/` | The addon: fifteen Lua files and two TOCs. This folder is what goes into `Interface/AddOns/`. |
-| `tests/` | `run.sh` runs the checks below without the game. `harness.lua` is the mock WoW API, `compat.sh` and `compat.lua` the test against the released addon, `size.sh` the size limits, `site-render.sh` the download page test, `secrets.sh` and `curseforge-args.sh` the release scripts' guard rails. `mutation.sh` (CI runs it too, separately) proves a check fails without the change. `review-evals/` measures the reviewer against past bugs. |
+| `tests/` | `run.sh` runs the checks below without the game. `harness.lua` is the mock WoW API, `compat.sh` and `compat.lua` the test against the released addon, `size.sh` the size limits, `site-render.sh` the site test, `secrets.sh` and `curseforge-args.sh` the release scripts' guard rails. `mutation.sh` (CI runs it too, separately) proves a check fails without the change. `review-evals/` measures the reviewer against past bugs. |
 | `scripts/install-local.sh` | Symlinks the addon into your WoW client so edits are live after `/reload`. |
 | `scripts/package.sh` | Builds `dist/CORELink-<version>.zip`, stamping the version into the TOCs, after running tests. |
-| `scripts/release.sh` | `rc` / `final` / `site`: tags, GitHub pre-release or release, and the download page on `gh-pages`. Run by the **release** workflow button, or locally. |
+| `scripts/release.sh` | `rc` / `final` / `site`: tags, GitHub pre-release or release, and the site on `gh-pages`. Run by the **release** workflow button, or locally. |
 | `scripts/release-names.sh` | The version a tag's build is stamped with and the names its zip may have; sourced by `release.sh` and `curseforge-upload.sh`, checked by `tests/release-names.sh`. |
-| `scripts/render-site.sh` | Renders `site/index.template.html` with the current channel versions and notes. |
+| `scripts/render-site.sh` | Renders every page in `site/` with the current channel versions, notes and CurseForge link. |
 | `scripts/check-game-version.sh` | Compares the TOC `## Interface:` numbers with the live client version. CI runs it on every PR and every 6 hours. |
-| `site/` | Template and stylesheet for the download page. Never edited on `gh-pages` by hand. |
+| `site/` | The public site: `index.html` (the player guide and welcome), `download.html` (downloads and release notes), `guild-masters.html`, `troubleshooting.html`, `style.css`, and the logo, icon and triangle images. Never edited on `gh-pages` by hand. When you change `docs/COMMANDS.md` or `docs/TROUBLESHOOTING.md`, change the pages too; `tests/site-render.sh` fails when a command in `docs/COMMANDS.md` is on no page. They go live with the next release, or the release button with `site`. |
 | `docs/` | This folder: commands, troubleshooting, architecture, development. |
 | `agents/` | Rules for AI agents: branching, testing, gotchas, review. |
 | `.claude/skills/` | Step-by-step procedures (start a feature, test, self-review, unslop the prose, release). Claude Code loads them from this hidden folder; they are plain Markdown anyone can follow. |
@@ -52,7 +52,7 @@ Linux `apt install lua5.4 lua-check`.
    that must keep working) and the working copy, each in its own fake clients, exchange lines, greetings, the
    Guild Info line and saved variables. It needs the tag: without it the script says how to fetch it
    (`git fetch origin tag v0.2.2`), skips with a note on your machine and fails in CI.
-6. `tests/site-render.sh`: the download page renders with awkward release notes.
+6. `tests/site-render.sh`: the site renders with awkward release notes, and its pages name every command.
 7. `tests/mutation.sh <base>` (not in `run.sh`; CI runs it on pull requests): when `CORELink/` changed, the
    harness is run against the base branch's addon files and must fail there, so at least one check depends on
    the change. Changes that compile to the same bytecode (comments, whitespace, local names) have nothing to
