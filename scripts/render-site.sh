@@ -45,7 +45,7 @@ if rc_ahead; then RC_CLASS="show"; fi
 STABLE_NOTES=""; if [ -f "$WT/latest/NOTES.md" ]; then STABLE_NOTES=$(notes_html < "$WT/latest/NOTES.md"); fi
 RC_NOTES="";     if [ -f "$WT/rc/NOTES.md" ];     then RC_NOTES=$(notes_html < "$WT/rc/NOTES.md"); fi
 UPDATED=$(date -u +'%Y-%m-%d %H:%M UTC')
-CURSEFORGE_URL="https://www.curseforge.com/wow/addons/corelink"
+CURSEFORGE_URL="https://www.curseforge.com/wow/addons/core-link"
 export STABLE_VERSION RC_VERSION STABLE_DATE RC_DATE RC_CLASS STABLE_NOTES RC_NOTES UPDATED PAGES_URL CURSEFORGE_URL
 
 # {{NAME}} -> the environment variable of that name, inserted literally (no pattern or & semantics).
