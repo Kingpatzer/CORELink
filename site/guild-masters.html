@@ -33,7 +33,7 @@
       <div class="joint"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-link"/></svg></div>
       <div class="step"><span class="num">3</span><h3>Say hello</h3><p>Ask someone in another linked guild to say something in guild chat. Check you see it with their tag, then answer.</p></div>
     </div>
-    <p style="margin-top:28px">Two guilds sharing a channel, each saving only its own line: the first goes in CORE's Guild Information, the second in CORE Deux's.</p>
+    <p>Two guilds sharing a channel, each saving only its own line: the first goes in CORE's Guild Information, the second in CORE Deux's.</p>
     <pre>CORELink: corelink7100 hearth CORE 1
 CORELink: corelink7100 hearth DEUX 1</pre>
     <p>Members already online can type <code>/cl reload</code> to pick up the line straight away. Otherwise they get it within five minutes.</p>
@@ -43,7 +43,7 @@ CORELink: corelink7100 hearth DEUX 1</pre>
     <p class="kicker">The Guild Information line</p>
     <div class="band-head"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-book"/></svg></span><h2>What each part means</h2></div>
     <p class="band-intro">Square brackets mark optional parts. Leave the brackets out of the line you save.</p>
-    <pre class="anatomy">CORELink: <span class="a1">&lt;channel&gt;</span><span class="a2">&lt;password|-&gt;</span><span class="a3">[tag|-]</span><span class="a4">[officer rank]</span>[club=&lt;community&gt;] [echo=on]</pre>
+    <pre class="anatomy">CORELink: <span class="a1">&lt;channel&gt;</span> <span class="a2">&lt;password|-&gt;</span> <span class="a3">[tag|-]</span> <span class="a4">[officer rank]</span> [club=&lt;community&gt;] [echo=on]</pre>
     <div class="cmds">
       <div class="cmd"><code>channel</code><p>The shared channel. The same in every linked guild.</p></div>
       <div class="cmd"><code>password</code><p>The channel password, the same in every guild. Use <code>-</code> for none.</p></div>
@@ -55,7 +55,7 @@ CORELink: corelink7100 hearth DEUX 1</pre>
     <p class="note"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-alert"/></svg><span>An old <code>guilds=</code> list at the end of the line is still accepted and does nothing since 0.2.1. You can delete it.</span></p>
   </div></section>
 
-  <section class="band " id="admin"><div class="wrap">
+  <section class="band" id="admin"><div class="wrap">
     <p class="kicker">Admin commands</p>
     <div class="band-head"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-crown"/></svg></span><h2>Change your guild's settings</h2></div>
     <p class="band-intro">These change the settings on your own client. To share a change with your guild, run <code>/cl publish</code> and save the line it shows in Guild Information.</p>
@@ -108,7 +108,7 @@ CORELink: corelink7100 hearth DEUX 1</pre>
     </div>
   </div></section>
 
-  <section class="band " id="broken"><div class="wrap">
+  <section class="band" id="broken"><div class="wrap">
     <p class="kicker">When something breaks</p>
     <div class="band-head"><span class="badge"><svg class="icon" aria-hidden="true"><use href="icons.svg#i-wrench"/></svg></span><h2>Find out what's wrong</h2></div>
     <div class="cmds">

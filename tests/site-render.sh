@@ -24,7 +24,11 @@ has   "pages url substituted"                        "https://example.test/COREL
 lacks "no template placeholder left"                 "{{"
 lacks "download line is not shown as a paragraph"    "<p>Direct download"
 if grep -q '"stable":"1.2.3","rc":"1.3.0"' "$T/channels.json"; then echo "PASS site: channels.json"; else echo "FAIL site: channels.json"; fail=1; fi
-for f in logo.jpg favicon.png; do [ -f "$T/$f" ] || { echo "FAIL site: $f copied"; fail=1; }; done
+# Every icon a page uses is drawn in icons.svg.
+for id in $(grep -ohE 'icons\.svg#i-[a-z]+' "$T"/*.html | sed 's/.*#//' | sort -u); do
+  grep -qF "id=\"$id\"" "$T/icons.svg" 2>/dev/null || { echo "FAIL site: icon $id is not in icons.svg"; fail=1; }
+done
+for f in logo.jpg favicon.png icons.svg; do [ -f "$T/$f" ] || { echo "FAIL site: $f copied"; fail=1; }; done
 [ -f "$T/hero-pattern.svg" ] && echo "PASS site: hero pattern copied" || { echo "FAIL site: hero pattern copied"; fail=1; }
 [ -f "$T/style.css" ] && echo "PASS site: style.css copied" || { echo "FAIL site: style.css copied"; fail=1; }
 # The candidate card: shown while the candidate is ahead of stable, hidden once its version shipped. A candidate
