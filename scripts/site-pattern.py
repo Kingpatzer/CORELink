@@ -4,7 +4,7 @@ import math, random, sys
 random.seed(7)
 W, H, S = 720, 440, 18            # canvas, triangle side
 h = S * math.sqrt(3) / 2
-STOPS = [(0.0, (99, 102, 241)), (0.5, (217, 70, 160)), (1.0, (245, 166, 35))]  # indigo, magenta, amber
+STOPS = [(0.0, (59, 91, 219)), (0.55, (150, 178, 255)), (1.0, (233, 196, 106))]  # the logo: blue, pale blue, gold
 FOCUS = (W * 0.86, H * 0.18)      # brightest point
 REACH = 560
 

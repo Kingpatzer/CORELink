@@ -24,6 +24,7 @@ has   "pages url substituted"                        "https://example.test/COREL
 lacks "no template placeholder left"                 "{{"
 lacks "download line is not shown as a paragraph"    "<p>Direct download"
 if grep -q '"stable":"1.2.3","rc":"1.3.0"' "$T/channels.json"; then echo "PASS site: channels.json"; else echo "FAIL site: channels.json"; fail=1; fi
+for f in logo.jpg favicon.png; do [ -f "$T/$f" ] || { echo "FAIL site: $f copied"; fail=1; }; done
 [ -f "$T/hero-pattern.svg" ] && echo "PASS site: hero pattern copied" || { echo "FAIL site: hero pattern copied"; fail=1; }
 [ -f "$T/style.css" ] && echo "PASS site: style.css copied" || { echo "FAIL site: style.css copied"; fail=1; }
 # The candidate card: shown while the candidate is ahead of stable, hidden once its version shipped. A candidate
